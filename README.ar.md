@@ -8,7 +8,9 @@
 
 [تنزيل التعريفات](../../releases) · [قائمة التعريفات](docs/DRIVERS.md) · [سجل التعديلات](docs/PATCH-ANALYSIS.md) · [فروقات الإصدارات](docs/UPSTREAM.md) · [الترخيص](LICENSE)
 
-[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [**العربية**](README.ar.md)
+[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [日本語](README.ja.md)
+
+[Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [**العربية**](README.ar.md)
 
 </div>
 
@@ -114,7 +116,8 @@
 | الإدخال والكاميرات | `ov5675` | 63.22000.0.13186 |
 | الإدخال والكاميرات | `iaisp64_46xx_ADL` | 63.22000.10.18461 |
 
-ملاحظة: يستخدم `nau88l25rvp` و`nau8825` معرف العتاد نفسه `ACPI\10508825`، ويُستخدم إصدار CoolStar افتراضيًا.
+1. يستخدم `nau88l25rvp` و`nau8825` معرف العتاد نفسه `ACPI\10508825`، ويُستخدم إصدار CoolStar افتراضيًا.
+2. يوفر `max98390` إصدارًا رباعي القنوات مع عكس مكبرات الصوت اليمنى/اليسرى؛ يستخدم هذا التعريف توقيع WHQL غير رسمي ويمكن تحديده للتثبيت بدءًا من الإصدار 27.01.
 
 
 

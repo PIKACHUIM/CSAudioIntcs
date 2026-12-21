@@ -8,7 +8,9 @@ Coleção de pacotes de drivers para Chromebook/box, com dezenas de drivers de d
 
 [Baixar drivers](../../releases) · [Lista de drivers](docs/DRIVERS.md) · [Registro de patches](docs/PATCH-ANALYSIS.md) · [Diferenças de versão](docs/UPSTREAM.md) · [Licença](LICENSE)
 
-[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [**Português**](README.pt.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
+[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [日本語](README.ja.md)
+
+[Deutsch](README.de.md) · [Español](README.es.md) · [**Português**](README.pt.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
 </div>
 
@@ -114,7 +116,8 @@ Somente x64. Não há pacotes de drivers para Windows a64 e x32.
 | Entrada e câmeras | `ov5675` | 63.22000.0.13186 |
 | Entrada e câmeras | `iaisp64_46xx_ADL` | 63.22000.10.18461 |
 
-Observação: `nau88l25rvp` e `nau8825` usam o mesmo ID de hardware `ACPI\10508825`; por padrão, será usada a versão CoolStar.
+1. `nau88l25rvp` e `nau8825` usam o mesmo ID de hardware `ACPI\10508825`; por padrão, será usada a versão CoolStar.
+2. `max98390` oferece uma versão de quatro canais com alto-falantes esquerdo/direito invertidos; este driver usa uma assinatura WHQL não oficial e pode ser selecionado para instalação a partir da versão 27.01.
 
 
 

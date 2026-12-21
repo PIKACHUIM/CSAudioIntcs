@@ -8,7 +8,9 @@ Sammlung von Treiberpaketen für Chromebooks/boxes mit Dutzenden seltener Chrome
 
 [Herunterladen](../../releases) · [Treiberliste](docs/DRIVERS.md) · [Patch-Protokoll](docs/PATCH-ANALYSIS.md) · [Versionsunterschiede](docs/UPSTREAM.md) · [Lizenz](LICENSE)
 
-[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [**Deutsch**](README.de.md) · [Español](README.es.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
+[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [日本語](README.ja.md)
+
+[**Deutsch**](README.de.md) · [Español](README.es.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
 </div>
 
@@ -114,7 +116,8 @@ Nur x64. Für a64- und x32-Windows gibt es kein Treiberpaket.
 | Eingabe und Kameras | `ov5675` | 63.22000.0.13186 |
 | Eingabe und Kameras | `iaisp64_46xx_ADL` | 63.22000.10.18461 |
 
-Hinweis: `nau88l25rvp` und `nau8825` verwenden dieselbe Hardware-ID `ACPI\10508825`; standardmäßig wird die CoolStar-Version verwendet.
+1. `nau88l25rvp` und `nau8825` verwenden dieselbe Hardware-ID `ACPI\10508825`; standardmäßig wird die CoolStar-Version verwendet.
+2. `max98390` bietet eine Version mit vier Kanälen und vertauschten linken/rechten Lautsprechern; dieser Treiber verwendet eine inoffizielle WHQL-Signatur und kann ab Version 27.01 zur Installation ausgewählt werden.
 
 
 

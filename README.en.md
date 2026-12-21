@@ -8,7 +8,9 @@ A driver pack for Chromebook and Chromebox, covering dozens of uncommon Chrome d
 
 [Download](../../releases) · [Driver list](docs/DRIVERS.md) · [Patch notes](docs/PATCH-ANALYSIS.md) · [Version gaps](docs/UPSTREAM.md) · [Licence](LICENSE)
 
-[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [**English**](README.en.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
+[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [**English**](README.en.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [日本語](README.ja.md)
+
+[Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
 </div>
 
@@ -114,7 +116,8 @@ x64 only. a64 and x32 Windows have no matching packages.
 | Input and cameras | `ov5675` | 63.22000.0.13186 |
 | Input and cameras | `iaisp64_46xx_ADL` | 63.22000.10.18461 |
 
-Note: `nau88l25rvp` and `nau8825` share the same hardware ID, `ACPI\10508825`; the CoolStar build is used by default.
+1. `nau88l25rvp` and `nau8825` share the same hardware ID, `ACPI\10508825`; the CoolStar build is used by default
+2. `max98390` offers a four-channel left/right speaker-swapped version; the driver uses a non-official WHQL signature and can be selected for installation starting with 27.01
 
 
 

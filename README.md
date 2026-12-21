@@ -8,7 +8,9 @@ Chromebook/box 专用驱动包合集，包括数十种不常见的Chrome设备�
 
 [下载驱动](../../releases) · [驱动清单](docs/DRIVERS.md) · [修补记录](docs/PATCH-ANALYSIS.md) · [版本差异](docs/UPSTREAM.md) · [许可证](LICENSE)
 
-[**简体中文**](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
+[**简体中文**](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [日本語](README.ja.md)
+
+[Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
 </div>
 
@@ -114,8 +116,8 @@ ChromeBook / ChromeBox 专用驱动包，包括36个驱动，支持171个硬件
 | 输入与摄像头 | `ov5675` | 63.22000.0.13186 |
 | 输入与摄像头 | `iaisp64_46xx_ADL` | 63.22000.10.18461 |
 
-备注：`nau88l25rvp` 和 `nau8825` 使用同一个硬件 ID `ACPI\10508825`，默认将用 CoolStar 版本
-
+1. `nau88l25rvp` 和 `nau8825` 使用同一个硬件 ID `ACPI\10508825`，默认将用 CoolStar 版本
+2. `max98390` 提供四通道反转左右扬声器版本，该驱动使用非官方WHQL签名，自27.01版本可以勾选安装
 
 
 

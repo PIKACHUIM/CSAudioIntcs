@@ -8,7 +8,9 @@ Chromebook/box 專用驅動包合集，包含數十種不常見的 Chrome 裝置
 
 [下載驅動](../../releases) · [驅動清單](docs/DRIVERS.md) · [修補記錄](docs/PATCH-ANALYSIS.md) · [版本差異](docs/UPSTREAM.md) · [授權](LICENSE)
 
-[简体中文](README.md) · [**繁體中文**](README.zh-TW.md) · [English](README.en.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
+[简体中文](README.md) · [**繁體中文**](README.zh-TW.md) · [English](README.en.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [日本語](README.ja.md)
+
+[Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
 </div>
 
@@ -114,7 +116,8 @@ ChromeBook / ChromeBox 專用驅動包，包含 36 個驅動，支援 171 個硬
 | 輸入與攝影機 | `ov5675` | 63.22000.0.13186 |
 | 輸入與攝影機 | `iaisp64_46xx_ADL` | 63.22000.10.18461 |
 
-備註：`nau88l25rvp` 和 `nau8825` 使用同一個硬體 ID `ACPI\10508825`，預設將使用 CoolStar 版本
+1. `nau88l25rvp` 和 `nau8825` 使用同一個硬體 ID `ACPI\10508825`，預設將使用 CoolStar 版本
+2. `max98390` 提供四聲道反轉左右揚聲器版本，該驅動使用非官方 WHQL 簽章，自 27.01 版本可以勾選安裝
 
 
 

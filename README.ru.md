@@ -8,7 +8,9 @@
 
 [Скачать драйверы](../../releases) · [Список драйверов](docs/DRIVERS.md) · [История исправлений](docs/PATCH-ANALYSIS.md) · [Различия версий](docs/UPSTREAM.md) · [Лицензия](LICENSE)
 
-[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [**Русский**](README.ru.md) · [العربية](README.ar.md)
+[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [日本語](README.ja.md)
+
+[Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [**Русский**](README.ru.md) · [العربية](README.ar.md)
 
 </div>
 
@@ -114,7 +116,8 @@
 | Ввод и камеры | `ov5675` | 63.22000.0.13186 |
 | Ввод и камеры | `iaisp64_46xx_ADL` | 63.22000.10.18461 |
 
-Примечание: `nau88l25rvp` и `nau8825` используют один и тот же аппаратный ID `ACPI\10508825`; по умолчанию используется версия CoolStar.
+1. `nau88l25rvp` и `nau8825` используют один и тот же аппаратный ID `ACPI\10508825`; по умолчанию используется версия CoolStar.
+2. `max98390` предлагает версию с четырьмя каналами и переставленными левым/правым динамиками; этот драйвер использует неофициальную подпись WHQL и может быть выбран для установки начиная с версии 27.01.
 
 
 

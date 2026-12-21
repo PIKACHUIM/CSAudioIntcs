@@ -8,7 +8,9 @@ Chromebook/box 向けのドライバーパック。数多くの珍しい Chrome 
 
 [ダウンロード](../../releases) · [ドライバー一覧](docs/DRIVERS.md) · [パッチ記録](docs/PATCH-ANALYSIS.md) · [バージョン差](docs/UPSTREAM.md) · [ライセンス](LICENSE)
 
-[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [**日本語**](README.ja.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
+[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [**日本語**](README.ja.md)
+
+[Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
 </div>
 
@@ -114,7 +116,8 @@ x64 のみです。a64 と x32 の Windows には対応するパッケージが�
 | 入力とカメラ | `ov5675` | 63.22000.0.13186 |
 | 入力とカメラ | `iaisp64_46xx_ADL` | 63.22000.10.18461 |
 
-注記：`nau88l25rvp` と `nau8825` は同じハードウェア ID `ACPI\10508825` を使用します。既定では CoolStar 版が使用されます。
+1. `nau88l25rvp` と `nau8825` は同じハードウェア ID `ACPI\10508825` を使用します。既定では CoolStar 版が使用されます。
+2. `max98390` には 4 チャンネルの左右スピーカーを反転するバージョンがあり、このドライバーは非公式の WHQL 署名を使用しており、27.01 バージョンから選択してインストールできます。
 
 
 

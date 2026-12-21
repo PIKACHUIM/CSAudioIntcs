@@ -8,7 +8,9 @@ Collection de packs de pilotes pour Chromebook/box, couvrant des dizaines de pé
 
 [Télécharger les pilotes](../../releases) · [Liste des pilotes](docs/DRIVERS.md) · [Historique des correctifs](docs/PATCH-ANALYSIS.md) · [Écarts de versions](docs/UPSTREAM.md) · [Licence](LICENSE)
 
-[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [한국어](README.ko.md) · [**Français**](README.fr.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
+[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [한국어](README.ko.md) · [**Français**](README.fr.md) · [日本語](README.ja.md)
+
+[Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
 </div>
 
@@ -114,7 +116,8 @@ Prise en charge x64 uniquement. Aucun pack n'existe pour Windows a64 ou x32.
 | Entrée et caméras | `ov5675` | 63.22000.0.13186 |
 | Entrée et caméras | `iaisp64_46xx_ADL` | 63.22000.10.18461 |
 
-Remarque : `nau88l25rvp` et `nau8825` partagent le même identifiant matériel `ACPI\10508825` ; la version CoolStar est utilisée par défaut.
+1. `nau88l25rvp` et `nau8825` partagent le même identifiant matériel `ACPI\10508825` ; la version CoolStar est utilisée par défaut.
+2. `max98390` propose une version quatre canaux avec inversion des haut-parleurs gauche/droite ; ce pilote utilise une signature WHQL non officielle et peut être sélectionné pour l'installation à partir de la version 27.01.
 
 
 

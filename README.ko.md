@@ -8,7 +8,9 @@ Chromebook/box용 드라이버 팩 모음으로, 일반적이지 않은 Chrome �
 
 [드라이버 다운로드](../../releases) · [드라이버 목록](docs/DRIVERS.md) · [패치 기록](docs/PATCH-ANALYSIS.md) · [버전 차이](docs/UPSTREAM.md) · [라이선스](LICENSE)
 
-[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [**한국어**](README.ko.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
+[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [**한국어**](README.ko.md) · [Français](README.fr.md) · [日本語](README.ja.md)
+
+[Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
 </div>
 
@@ -114,7 +116,8 @@ x64만 지원하며 a64 및 x32 Windows용 드라이버 패키지는 없습니�
 | 입력 및 카메라 | `ov5675` | 63.22000.0.13186 |
 | 입력 및 카메라 | `iaisp64_46xx_ADL` | 63.22000.10.18461 |
 
-참고: `nau88l25rvp`와 `nau8825`는 동일한 하드웨어 ID `ACPI\10508825`를 사용하며, 기본적으로 CoolStar 버전이 사용됩니다
+1. `nau88l25rvp`와 `nau8825`는 동일한 하드웨어 ID `ACPI\10508825`를 사용하며, 기본적으로 CoolStar 버전이 사용됩니다
+2. `max98390`은 4채널 좌우 스피커 반전 버전을 제공하며, 이 드라이버는 비공식 WHQL 서명을 사용하고 27.01 버전부터 선택하여 설치할 수 있습니다
 
 
 
