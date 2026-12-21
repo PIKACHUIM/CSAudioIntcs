@@ -5,7 +5,7 @@
 # ---- audio controllers: expose the render/capture endpoints
 audio\csaudioamdsof
 audio\csaudiointcsof
-audio\csaudiosstavs
+audio\csaudiosof4skl
 
 # ---- platform / embedded-controller bus
 bus\acpbus
@@ -26,6 +26,9 @@ codec\da7219
 codec\nau8825
 codec\rt5682
 codec\rt5682s
+codec\rt5650
+codec\rt5514
+codec\rt5663
 
 # ---- speaker amplifiers
 amp\max98357a

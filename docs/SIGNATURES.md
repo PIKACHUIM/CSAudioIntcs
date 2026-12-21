@@ -1,11 +1,11 @@
 # 签名状态
 
-`drivers/` 下 36 个驱动包全部带 catalog，没有裸 INF，也没有"未签名"的包。
+`drivers/` 下 40 个驱动包全部带 catalog，没有裸 INF，也没有"未签名"的包。
 但签名分三种情况，装之前要不要额外操作，看的是第二种里的第三类。
 
 | 分类 | 包数 | 安装前是否需要额外步骤 |
 |---|---|---|
-| Microsoft WHQL 签名 | 24 | 不需要，`pnputil` 直接接受 |
+| Microsoft WHQL 签名 | 28 | 不需要，`pnputil` 直接接受 |
 | 第三方签名，证书链终止于公共根 | 5 | 不需要（触摸板那五个） |
 | 第三方签名，时间戳链终止于非公共根 | 7 | 需要先把根导入信任存储 |
 
@@ -16,11 +16,11 @@
 
 ```powershell
 # catalog 自身的签名
-Get-AuthenticodeSignature .\drivers\audio\csaudiosstavs\csaudiosstavs.cat |
+Get-AuthenticodeSignature .\drivers\audio\csaudiosof4skl\csaudiosof4skl.cat |
     Format-List Status, SignerCertificate
 
 # catalog 里装了哪些证书（含时间戳链）
-certutil -dump .\drivers\audio\csaudiosstavs\csaudiosstavs.cat
+certutil -dump .\drivers\audio\csaudiosof4skl\csaudiosof4skl.cat
 ```
 
 `Get-AuthenticodeSignature` 返回 `Valid` 只说明「本机当前信任这条链」，不说明
@@ -40,10 +40,11 @@ certutil -dump .\drivers\audio\csaudiosstavs\csaudiosstavs.cat
 | `amp/rt1011` | Microsoft WHQL | 有 | — |
 | `amp/rt1015` | Microsoft WHQL | 有 | — |
 | `amp/rt1019` | Microsoft WHQL | 有 | — |
+| `amp/max98390-swap` | 第三方 | 有 | **需要** |
 | `audio/csaudioamdsof` | 第三方 | 有 | **需要** |
 | `audio/csaudiointcsof` | 第三方 | 有 | **需要** |
-| `audio/csaudiosstavs` | 第三方 | 有 | **需要** |
-| `audio/ssm4567` | 第三方 | 有 | **需要** |
+| `audio/csaudiosof4skl` | 第三方 | 有 | **需要** |
+| `audio/ssm4567` | Microsoft WHQL | 有 | — |
 | `bus/acpbus` | Microsoft WHQL | 有 | — |
 | `bus/cbtable` | Microsoft WHQL | 有 | — |
 | `bus/crosecbus` | Microsoft WHQL | 有 | — |
@@ -61,6 +62,9 @@ certutil -dump .\drivers\audio\csaudiosstavs\csaudiosstavs.cat
 | `codec/da7219` | Microsoft WHQL | 有 | — |
 | `codec/nau8825` | Microsoft WHQL | 有 | — |
 | `codec/nau88l25rvp` | Microsoft WHQL | 有 | — |
+| `codec/rt5514` | Microsoft WHQL | 有 | — |
+| `codec/rt5650` | Microsoft WHQL | 有 | — |
+| `codec/rt5663` | Microsoft WHQL | 有 | — |
 | `codec/rt5682` | Microsoft WHQL | 有 | — |
 | `codec/rt5682s` | Microsoft WHQL | 有 | — |
 | `input/crosfingerprint` | 第三方 | 无 | **需要** |
@@ -74,8 +78,8 @@ certutil -dump .\drivers\audio\csaudiosstavs\csaudiosstavs.cat
 ### 需要导入根的 7 个
 
 ```
-audio/csaudiosstavs       audio/csaudiointcsof      audio/csaudioamdsof
-audio/ssm4567             bus/intelpmc              bus/inteltcss
+amp/max98390-swap         audio/csaudiosof4skl      audio/csaudiointcsof
+audio/csaudioamdsof       bus/intelpmc              bus/inteltcss
 input/crosfingerprint
 ```
 

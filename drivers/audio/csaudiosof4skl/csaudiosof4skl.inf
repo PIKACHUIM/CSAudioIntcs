@@ -3,22 +3,22 @@ Signature   = "$Windows NT$"
 Class       = MEDIA
 Provider    = %ProviderName%
 ClassGUID   = {4d36e96c-e325-11ce-bfc1-08002be10318}
-DriverVer = 11/07/2023,1.0.4.0
-CatalogFile = csaudiosstavs.cat
+DriverVer = 04/09/2024,1.0.6.0
+CatalogFile = csaudiosof4skl.cat
 PnpLockDown = 1
 
 [SourceDisksNames]
-222="CSAUDIOSSTAVS Driver Disk","",222
+222="CSAUDIOSOF4SKL Driver Disk","",222
 
 [SourceDisksFiles]
-csaudiosstavs.sys=222
+csaudiosof4skl.sys=222
 dsp_basefw_bxt.bin=222
 dsp_basefw_kbl.bin=222
 dsp_lib_kbl_dsm.bin=222
 dsp_mod_kbl_dsm.bin=222
 
 [SignatureAttributes]
-csaudiosstavs.sys=SignatureAttributes.DRM
+csaudiosof4skl.sys=SignatureAttributes.DRM
 
 [SignatureAttributes.DRM]
 DRMLevel=1300
@@ -27,29 +27,29 @@ DRMLevel=1300
 PETrust=true
 
 [Manufacturer]
-%MfgName%=CSAUDIOSSTAVS,NTamd64
+%MfgName%=CSAUDIOSOF4SKL,NTamd64
 
-[CSAUDIOSSTAVS.NTamd64]
-%CSAUDIOSSTAVS_SA.DeviceDesc%=CSAUDIOSSTAVS_SA, CSAUDIO\ADSP&CTLR_VEN_8086&CTLR_DEV_9D70
-%CSAUDIOSSTAVS_SA.DeviceDesc%=CSAUDIOSSTAVS_SA, CSAUDIO\ADSP&CTLR_VEN_8086&CTLR_DEV_9D71
-%CSAUDIOSSTAVS_SA.DeviceDesc%=CSAUDIOSSTAVS_SA, CSAUDIO\ADSP&CTLR_VEN_8086&CTLR_DEV_5A98
+[CSAUDIOSOF4SKL.NTamd64]
+%CSAUDIOSOF4SKL_SA.DeviceDesc%=CSAUDIOSOF4SKL_SA, CSAUDIO\ADSP&CTLR_VEN_8086&CTLR_DEV_9D70
+%CSAUDIOSOF4SKL_SA.DeviceDesc%=CSAUDIOSOF4SKL_SA, CSAUDIO\ADSP&CTLR_VEN_8086&CTLR_DEV_9D71
+%CSAUDIOSOF4SKL_SA.DeviceDesc%=CSAUDIOSOF4SKL_SA, CSAUDIO\ADSP&CTLR_VEN_8086&CTLR_DEV_5A98
 
 [DestinationDirs]
 DefaultDestDir = 12
 
 ;======================================================
-; CSAUDIOSSTAVS_SA
+; CSAUDIOSOF4SKL_SA
 ;======================================================
-[CSAUDIOSSTAVS_SA.CopyList]
-csaudiosstavs.sys
+[CSAUDIOSOF4SKL_SA.CopyList]
+csaudiosof4skl.sys
 dsp_basefw_bxt.bin
 dsp_basefw_kbl.bin
 dsp_lib_kbl_dsm.bin
 dsp_mod_kbl_dsm.bin
 
-[CSAUDIOSSTAVS_SA.AddReg]
+[CSAUDIOSOF4SKL_SA.AddReg]
 HKR,,AssociatedFilters,,"wdmaud,swmidi,redbook"
-HKR,,Driver,,csaudiosstavs.sys
+HKR,,Driver,,csaudiosof4skl.sys
 
 ;
 ; For demo only, please review these power management settings for your architecture. 
@@ -65,24 +65,24 @@ HKR,Drivers\wave\wdmaud.drv,Driver,,wdmaud.drv
 HKR,Drivers\midi\wdmaud.drv,Driver,,wdmaud.drv
 HKR,Drivers\mixer\wdmaud.drv,Driver,,wdmaud.drv
 
-HKR,Drivers\wave\wdmaud.drv,Description,,%CSAUDIOSSTAVS_SA.DeviceDesc%
-HKR,Drivers\mixer\wdmaud.drv,Description,,%CSAUDIOSSTAVS_SA.DeviceDesc%
+HKR,Drivers\wave\wdmaud.drv,Description,,%CSAUDIOSOF4SKL_SA.DeviceDesc%
+HKR,Drivers\mixer\wdmaud.drv,Description,,%CSAUDIOSOF4SKL_SA.DeviceDesc%
 
 ;======================================================
 ; capture interfaces: mic array (internal: front)
 ;======================================================
-[CSAUDIOSSTAVS.I.WaveMicArray1]
-AddReg=CSAUDIOSSTAVS.I.WaveMicArray1.AddReg
-[CSAUDIOSSTAVS.I.WaveMicArray1.AddReg]
+[CSAUDIOSOF4SKL.I.WaveMicArray1]
+AddReg=CSAUDIOSOF4SKL.I.WaveMicArray1.AddReg
+[CSAUDIOSOF4SKL.I.WaveMicArray1.AddReg]
 HKR,,CLSID,,%Proxy.CLSID%
-HKR,,FriendlyName,,%CSAUDIOSSTAVS.WaveMicArray1.szPname%
+HKR,,FriendlyName,,%CSAUDIOSOF4SKL.WaveMicArray1.szPname%
 
-[CSAUDIOSSTAVS.I.TopologyMicArray1]
-AddReg=CSAUDIOSSTAVS.I.TopologyMicArray1.AddReg
+[CSAUDIOSOF4SKL.I.TopologyMicArray1]
+AddReg=CSAUDIOSOF4SKL.I.TopologyMicArray1.AddReg
 
-[CSAUDIOSSTAVS.I.TopologyMicArray1.AddReg]
+[CSAUDIOSOF4SKL.I.TopologyMicArray1.AddReg]
 HKR,,CLSID,,%Proxy.CLSID%
-HKR,,FriendlyName,,%CSAUDIOSSTAVS.TopologyMicArray1.szPname%
+HKR,,FriendlyName,,%CSAUDIOSOF4SKL.TopologyMicArray1.szPname%
 
 HKR,EP\0,%PKEY_AudioEndpoint_Association%,,%KSNODETYPE_ANY%
 
@@ -92,18 +92,18 @@ HKR,EP\0,%PKEY_AudioEndpoint_Supports_EventDriven_Mode%,0x00010001,0x1
 ;======================================================
 ; capture interfaces: mic (jack)
 ;======================================================
-[CSAUDIOSSTAVS.I.WaveMicJack]
-AddReg=CSAUDIOSSTAVS.I.WaveMicJack.AddReg
-[CSAUDIOSSTAVS.I.WaveMicJack.AddReg]
+[CSAUDIOSOF4SKL.I.WaveMicJack]
+AddReg=CSAUDIOSOF4SKL.I.WaveMicJack.AddReg
+[CSAUDIOSOF4SKL.I.WaveMicJack.AddReg]
 HKR,,CLSID,,%Proxy.CLSID%
-HKR,,FriendlyName,,%CSAUDIOSSTAVS.WaveMicJack.szPname%
+HKR,,FriendlyName,,%CSAUDIOSOF4SKL.WaveMicJack.szPname%
 
-[CSAUDIOSSTAVS.I.TopologyMicJack]
-AddReg=CSAUDIOSSTAVS.I.TopologyMicJack.AddReg
+[CSAUDIOSOF4SKL.I.TopologyMicJack]
+AddReg=CSAUDIOSOF4SKL.I.TopologyMicJack.AddReg
 
-[CSAUDIOSSTAVS.I.TopologyMicJack.AddReg]
+[CSAUDIOSOF4SKL.I.TopologyMicJack.AddReg]
 HKR,,CLSID,,%Proxy.CLSID%
-HKR,,FriendlyName,,%CSAUDIOSSTAVS.TopologyMicJack.szPname%
+HKR,,FriendlyName,,%CSAUDIOSOF4SKL.TopologyMicJack.szPname%
 
 HKR,EP\0,%PKEY_AudioEndpoint_Association%,,%KSNODETYPE_ANY%
 
@@ -113,19 +113,19 @@ HKR,EP\0,%PKEY_AudioEndpoint_Supports_EventDriven_Mode%,0x00010001,0x1
 ;======================================================
 ; render interfaces: speaker (internal)
 ;======================================================
-[CSAUDIOSSTAVS.I.WaveSpeaker]
-AddReg=CSAUDIOSSTAVS.I.WaveSpeaker.AddReg
+[CSAUDIOSOF4SKL.I.WaveSpeaker]
+AddReg=CSAUDIOSOF4SKL.I.WaveSpeaker.AddReg
 
-[CSAUDIOSSTAVS.I.WaveSpeaker.AddReg]
+[CSAUDIOSOF4SKL.I.WaveSpeaker.AddReg]
 HKR,,CLSID,,%Proxy.CLSID%
-HKR,,FriendlyName,,%CSAUDIOSSTAVS.WaveSpeaker.szPname%
+HKR,,FriendlyName,,%CSAUDIOSOF4SKL.WaveSpeaker.szPname%
 
-[CSAUDIOSSTAVS.I.TopologySpeaker]
-AddReg=CSAUDIOSSTAVS.I.TopologySpeaker.AddReg
+[CSAUDIOSOF4SKL.I.TopologySpeaker]
+AddReg=CSAUDIOSOF4SKL.I.TopologySpeaker.AddReg
 
-[CSAUDIOSSTAVS.I.TopologySpeaker.AddReg]
+[CSAUDIOSOF4SKL.I.TopologySpeaker.AddReg]
 HKR,,CLSID,,%Proxy.CLSID%
-HKR,,FriendlyName,,%CSAUDIOSSTAVS.TopologySpeaker.szPname%
+HKR,,FriendlyName,,%CSAUDIOSOF4SKL.TopologySpeaker.szPname%
 
 HKR,EP\0,%PKEY_AudioEndpoint_Association%,,%KSNODETYPE_ANY%
 
@@ -135,19 +135,19 @@ HKR,EP\0,%PKEY_AudioEndpoint_Supports_EventDriven_Mode%,0x00010001,0x1
 ;======================================================
 ; render interfaces: headphones (jack)
 ;======================================================
-[CSAUDIOSSTAVS.I.WaveHeadphones]
-AddReg=CSAUDIOSSTAVS.I.WaveHeadphones.AddReg
+[CSAUDIOSOF4SKL.I.WaveHeadphones]
+AddReg=CSAUDIOSOF4SKL.I.WaveHeadphones.AddReg
 
-[CSAUDIOSSTAVS.I.WaveHeadphones.AddReg]
+[CSAUDIOSOF4SKL.I.WaveHeadphones.AddReg]
 HKR,,CLSID,,%Proxy.CLSID%
-HKR,,FriendlyName,,%CSAUDIOSSTAVS.WaveHeadphones.szPname%
+HKR,,FriendlyName,,%CSAUDIOSOF4SKL.WaveHeadphones.szPname%
 
-[CSAUDIOSSTAVS.I.TopologyHeadphones]
-AddReg=CSAUDIOSSTAVS.I.TopologyHeadphones.AddReg
+[CSAUDIOSOF4SKL.I.TopologyHeadphones]
+AddReg=CSAUDIOSOF4SKL.I.TopologyHeadphones.AddReg
 
-[CSAUDIOSSTAVS.I.TopologyHeadphones.AddReg]
+[CSAUDIOSOF4SKL.I.TopologyHeadphones.AddReg]
 HKR,,CLSID,,%Proxy.CLSID%
-HKR,,FriendlyName,,%CSAUDIOSSTAVS.TopologyHeadphones.szPname%
+HKR,,FriendlyName,,%CSAUDIOSOF4SKL.TopologyHeadphones.szPname%
 
 HKR,EP\0,%PKEY_AudioEndpoint_Association%,,%KSNODETYPE_ANY%
 
@@ -155,62 +155,62 @@ HKR,EP\0,%PKEY_AudioEndpoint_Association%,,%KSNODETYPE_ANY%
 HKR,EP\0,%PKEY_AudioEndpoint_Supports_EventDriven_Mode%,0x00010001,0x1
 
 ;======================================================
-; CSAUDIOSSTAVS_SA
+; CSAUDIOSOF4SKL_SA
 ;======================================================
-[CSAUDIOSSTAVS_SA.NT]
+[CSAUDIOSOF4SKL_SA.NT]
 Include=ks.inf,wdmaudio.inf
 Needs=KS.Registration, WDMAUDIO.Registration, MsApoFxProxy.Registration
-CopyFiles=CSAUDIOSSTAVS_SA.CopyList
-AddReg=CSAUDIOSSTAVS_SA.AddReg
+CopyFiles=CSAUDIOSOF4SKL_SA.CopyList
+AddReg=CSAUDIOSOF4SKL_SA.AddReg
 
-[CSAUDIOSSTAVS_SA.NT.Interfaces]
+[CSAUDIOSOF4SKL_SA.NT.Interfaces]
 ;
 ; Interfaces for speaker (internal) render endpoint.
 ;
-AddInterface=%KSCATEGORY_AUDIO%, %KSNAME_WaveSpeaker%, CSAUDIOSSTAVS.I.WaveSpeaker
-AddInterface=%KSCATEGORY_RENDER%, %KSNAME_WaveSpeaker%, CSAUDIOSSTAVS.I.WaveSpeaker
-AddInterface=%KSCATEGORY_REALTIME%, %KSNAME_WaveSpeaker%, CSAUDIOSSTAVS.I.WaveSpeaker
-AddInterface=%KSCATEGORY_AUDIO%, %KSNAME_TopologySpeaker%, CSAUDIOSSTAVS.I.TopologySpeaker
-AddInterface=%KSCATEGORY_TOPOLOGY%, %KSNAME_TopologySpeaker%, CSAUDIOSSTAVS.I.TopologySpeaker
+AddInterface=%KSCATEGORY_AUDIO%, %KSNAME_WaveSpeaker%, CSAUDIOSOF4SKL.I.WaveSpeaker
+AddInterface=%KSCATEGORY_RENDER%, %KSNAME_WaveSpeaker%, CSAUDIOSOF4SKL.I.WaveSpeaker
+AddInterface=%KSCATEGORY_REALTIME%, %KSNAME_WaveSpeaker%, CSAUDIOSOF4SKL.I.WaveSpeaker
+AddInterface=%KSCATEGORY_AUDIO%, %KSNAME_TopologySpeaker%, CSAUDIOSOF4SKL.I.TopologySpeaker
+AddInterface=%KSCATEGORY_TOPOLOGY%, %KSNAME_TopologySpeaker%, CSAUDIOSOF4SKL.I.TopologySpeaker
 
 ;
 ; Interfaces for speaker (internal) render endpoint.
 ;
-AddInterface=%KSCATEGORY_AUDIO%, %KSNAME_WaveHeadphones%, CSAUDIOSSTAVS.I.WaveHeadphones
-AddInterface=%KSCATEGORY_RENDER%, %KSNAME_WaveHeadphones%, CSAUDIOSSTAVS.I.WaveHeadphones
-AddInterface=%KSCATEGORY_REALTIME%, %KSNAME_WaveHeadphones%, CSAUDIOSSTAVS.I.WaveHeadphones
-AddInterface=%KSCATEGORY_AUDIO%, %KSNAME_TopologyHeadphones%, CSAUDIOSSTAVS.I.TopologyHeadphones
-AddInterface=%KSCATEGORY_TOPOLOGY%, %KSNAME_TopologyHeadphones%, CSAUDIOSSTAVS.I.TopologyHeadphones
+AddInterface=%KSCATEGORY_AUDIO%, %KSNAME_WaveHeadphones%, CSAUDIOSOF4SKL.I.WaveHeadphones
+AddInterface=%KSCATEGORY_RENDER%, %KSNAME_WaveHeadphones%, CSAUDIOSOF4SKL.I.WaveHeadphones
+AddInterface=%KSCATEGORY_REALTIME%, %KSNAME_WaveHeadphones%, CSAUDIOSOF4SKL.I.WaveHeadphones
+AddInterface=%KSCATEGORY_AUDIO%, %KSNAME_TopologyHeadphones%, CSAUDIOSOF4SKL.I.TopologyHeadphones
+AddInterface=%KSCATEGORY_TOPOLOGY%, %KSNAME_TopologyHeadphones%, CSAUDIOSOF4SKL.I.TopologyHeadphones
 
 ;
 ; Interfaces for microphone array 1 (internal: front) capture endpoint.
 ;
-AddInterface=%KSCATEGORY_AUDIO%,    %KSNAME_WaveMicArray1%, CSAUDIOSSTAVS.I.WaveMicArray1
-AddInterface=%KSCATEGORY_REALTIME%, %KSNAME_WaveMicArray1%, CSAUDIOSSTAVS.I.WaveMicArray1
-AddInterface=%KSCATEGORY_CAPTURE%,  %KSNAME_WaveMicArray1%, CSAUDIOSSTAVS.I.WaveMicArray1
-AddInterface=%KSCATEGORY_AUDIO%,    %KSNAME_TopologyMicArray1%, CSAUDIOSSTAVS.I.TopologyMicArray1
-AddInterface=%KSCATEGORY_TOPOLOGY%, %KSNAME_TopologyMicArray1%, CSAUDIOSSTAVS.I.TopologyMicArray1
+AddInterface=%KSCATEGORY_AUDIO%,    %KSNAME_WaveMicArray1%, CSAUDIOSOF4SKL.I.WaveMicArray1
+AddInterface=%KSCATEGORY_REALTIME%, %KSNAME_WaveMicArray1%, CSAUDIOSOF4SKL.I.WaveMicArray1
+AddInterface=%KSCATEGORY_CAPTURE%,  %KSNAME_WaveMicArray1%, CSAUDIOSOF4SKL.I.WaveMicArray1
+AddInterface=%KSCATEGORY_AUDIO%,    %KSNAME_TopologyMicArray1%, CSAUDIOSOF4SKL.I.TopologyMicArray1
+AddInterface=%KSCATEGORY_TOPOLOGY%, %KSNAME_TopologyMicArray1%, CSAUDIOSOF4SKL.I.TopologyMicArray1
 
 ;
 ; Interfaces for microphone array 1 (internal: front) capture endpoint.
 ;
-AddInterface=%KSCATEGORY_AUDIO%,    %KSNAME_WaveMicJack%, CSAUDIOSSTAVS.I.WaveMicJack
-AddInterface=%KSCATEGORY_REALTIME%, %KSNAME_WaveMicJack%, CSAUDIOSSTAVS.I.WaveMicJack
-AddInterface=%KSCATEGORY_CAPTURE%,  %KSNAME_WaveMicJack%, CSAUDIOSSTAVS.I.WaveMicJack
-AddInterface=%KSCATEGORY_AUDIO%,    %KSNAME_TopologyMicJack%, CSAUDIOSSTAVS.I.TopologyMicJack
-AddInterface=%KSCATEGORY_TOPOLOGY%, %KSNAME_TopologyMicJack%, CSAUDIOSSTAVS.I.TopologyMicJack
+AddInterface=%KSCATEGORY_AUDIO%,    %KSNAME_WaveMicJack%, CSAUDIOSOF4SKL.I.WaveMicJack
+AddInterface=%KSCATEGORY_REALTIME%, %KSNAME_WaveMicJack%, CSAUDIOSOF4SKL.I.WaveMicJack
+AddInterface=%KSCATEGORY_CAPTURE%,  %KSNAME_WaveMicJack%, CSAUDIOSOF4SKL.I.WaveMicJack
+AddInterface=%KSCATEGORY_AUDIO%,    %KSNAME_TopologyMicJack%, CSAUDIOSOF4SKL.I.TopologyMicJack
+AddInterface=%KSCATEGORY_TOPOLOGY%, %KSNAME_TopologyMicJack%, CSAUDIOSOF4SKL.I.TopologyMicJack
 
-[CSAUDIOSSTAVS_SA.NT.Services]
-AddService=CsAudioSSTAVS,0x00000002,CsAudioSSTAVS_Service_Inst
+[CSAUDIOSOF4SKL_SA.NT.Services]
+AddService=CsAudioSOF4SKL,0x00000002,CsAudioSOF4SKL_Service_Inst
 
-[CsAudioSSTAVS_Service_Inst]
-DisplayName=%CsAudioSSTAVS.SvcDesc%
+[CsAudioSOF4SKL_Service_Inst]
+DisplayName=%CsAudioSOF4SKL.SvcDesc%
 ServiceType=1
 StartType=3
 ErrorControl=1
-ServiceBinary=%12%\csaudiosstavs.sys
+ServiceBinary=%12%\csaudiosof4skl.sys
 
-[CSAUDIOSSTAVS_SA.NT.HW]
+[CSAUDIOSOF4SKL_SA.NT.HW]
 AddReg = AUDIOHW.AddReg
 
 [AUDIOHW.AddReg]
@@ -223,9 +223,9 @@ HKR,,Security,,"D:P(A;;GA;;;SY)(A;;GRGWGX;;;BA)(A;;GRGWGX;;;WD)(A;;GRGWGX;;;RC)"
 ;======================================================
 ; WDF
 ;======================================================
-[CSAUDIOSSTAVS_SA.NT.Wdf]
-KmdfService = CsAudioSSTAVS, CSAUDIOSSTAVS_SA_WdfSect
-[CSAUDIOSSTAVS_SA_WdfSect]
+[CSAUDIOSOF4SKL_SA.NT.Wdf]
+KmdfService = CsAudioSOF4SKL, CSAUDIOSOF4SKL_SA_WdfSect
+[CSAUDIOSOF4SKL_SA_WdfSect]
 KmdfLibraryVersion = 1.15
 
 ;======================================================
@@ -269,21 +269,21 @@ ProviderName = "CoolStar"
 MfgName      = "CoolStar"
 MsCopyRight  = "(C) 2022, CoolStar"
 
-CSAUDIOSSTAVS_SA.DeviceDesc="CoolStar SST Audio (WDM)"
-CsAudioSSTAVS.SvcDesc="CoolStar SST Audio (WDM)"
+CSAUDIOSOF4SKL_SA.DeviceDesc="CoolStar SST Audio (WDM)"
+CsAudioSOF4SKL.SvcDesc="CoolStar SST Audio (WDM)"
 
 ;; friendly names
-CSAUDIOSSTAVS.WaveSpeaker.szPname="CoolStar Speaker"
-CSAUDIOSSTAVS.TopologySpeaker.szPname="CoolStar Speaker"
+CSAUDIOSOF4SKL.WaveSpeaker.szPname="CoolStar Speaker"
+CSAUDIOSOF4SKL.TopologySpeaker.szPname="CoolStar Speaker"
 
-CSAUDIOSSTAVS.WaveHeadphones.szPname="CoolStar Headphones"
-CSAUDIOSSTAVS.TopologyHeadphones.szPname="CoolStar Headphones"
+CSAUDIOSOF4SKL.WaveHeadphones.szPname="CoolStar Headphones"
+CSAUDIOSOF4SKL.TopologyHeadphones.szPname="CoolStar Headphones"
 
-CSAUDIOSSTAVS.WaveMicArray1.szPname="CoolStar Microphone Array - Front"
-CSAUDIOSSTAVS.TopologyMicArray1.szPname="CoolStar Topology Microphone Array - Front"
+CSAUDIOSOF4SKL.WaveMicArray1.szPname="CoolStar Microphone Array - Front"
+CSAUDIOSOF4SKL.TopologyMicArray1.szPname="CoolStar Topology Microphone Array - Front"
 
-CSAUDIOSSTAVS.WaveMicJack.szPname="CoolStar Microphone"
-CSAUDIOSSTAVS.TopologyMicJack.szPname="CoolStar Topology Microphone"
+CSAUDIOSOF4SKL.WaveMicJack.szPname="CoolStar Microphone"
+CSAUDIOSOF4SKL.TopologyMicJack.szPname="CoolStar Topology Microphone"
 
 MicArray1CustomName= "Internal Microphone Array - Front"
 

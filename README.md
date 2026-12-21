@@ -18,13 +18,13 @@ Chromebook/box 专用驱动包合集，包括数十种不常见的Chrome设备�
 
 ## 项目简介
 
-ChromeBook / ChromeBox 专用驱动包，包括36个驱动，支持171个硬件
+ChromeBook / ChromeBox 专用驱动包，包括40个驱动，支持178个硬件
 
 本项目针对不同设备做了兼容适配，并支持了音频等专属硬件设置驱动
 
 | 项 | 内容 |
 |---|---|
-| 驱动 | 36 个，支持硬件 171 个|
+| 驱动 | 40 个，支持硬件 178 个|
 | 设备 | 音频控制器、codec、功放、触摸板、触摸屏、指纹、摄像头、EC 总线、DPTF |
 | 平台 | Intel Skylake 到 Alder Lake，AMD Rembrandt / Phoenix |
 | 文件 | 裸 `INF` + `SYS` + `CAT`，没有压缩包和自解压安装器 |
@@ -79,29 +79,32 @@ ChromeBook / ChromeBox 专用驱动包，包括36个驱动，支持171个硬件
 
 | 分类 | 驱动 | 版本 |
 |---|---|---|
-| 音频 | `csaudiosstavs` | 1.0.4.0 |
+| 音频 | `csaudiosof4skl` | 1.0.6.0 |
 | 音频 | `csaudiointcsof` | 1.0.5.1 |
 | 音频 | `csaudioamdsof` | 1.0.1.0 |
-| 音频 | `ssm4567` | 1.0.1 |
+| 音频 | `ssm4567` | 1.0.2.0 |
 | Codec | `nau8825` | 1.0.1.0 |
 | Codec | `nau88l25rvp` | 17.51.14.673 |
-| Codec | `cs42l42` | 1.0.0.0 |
+| Codec | `cs42l42` | 1.0.1.0 |
 | Codec | `da7219` | 1.0.1.0 |
-| Codec | `rt5682` | 1.0.2.0 |
-| Codec | `rt5682s` | 1.0.1.0 |
+| Codec | `rt5682` | 1.0.3.0 |
+| Codec | `rt5682s` | 1.0.2.0 |
+| Codec | `rt5650` | 1.0.1.0 |
+| Codec | `rt5514` | 1.0.1.0 |
+| Codec | `rt5663` | 1.0.1.0 |
 | Codec | `croseccodec` | 1.0.1.0 |
 | 功放 | `max98357a` | 1.0.3.0 |
-| 功放 | `max98390` | 1.0.1.0 |
+| 功放 | `max98390` | 1.0.2.0 |
 | 功放 | `opengmaxcodec` | 1.0.1.0 |
 | 功放 | `rt1011` | 1.0.1.0 |
-| 功放 | `rt1015` | 1.0.1.0 |
+| 功放 | `rt1015` | 1.0.2.0 |
 | 功放 | `rt1019` | 1.0.0.0 |
 | 总线与系统 | `acpbus` | 1.0.0.0 |
 | 总线与系统 | `cbtable` | 1.0.1.0 |
 | 总线与系统 | `crosecbus` | 2.1.0.0 |
 | 总线与系统 | `croseci2c` | 1.0.2.0 |
 | 总线与系统 | `crosectypec` | 1.0.1.0 |
-| 总线与系统 | `sklhdaudbus` | 1.0.5.0 |
+| 总线与系统 | `sklhdaudbus` | 1.0.6.0 |
 | 总线与系统 | `intelpmc` | 1.0.0.0 |
 | 总线与系统 | `inteltcss` | 1.0.0.0 |
 | 总线与系统 | `iaLPSS2_SPI` | 30.100.1633.03 |

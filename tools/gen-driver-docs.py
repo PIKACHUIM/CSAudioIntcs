@@ -12,7 +12,7 @@ DRV = os.path.join(ROOT, 'drivers')
 ORDER = ['audio', 'codec', 'amp', 'bus', 'input', 'camera', 'system']
 CATEGORY = {
     'audio':  ('Audio controllers',
-               'CoolStar audio stacks: **AVS** (`csaudiosstavs`) for Skylake / Kaby Lake / '
+               'CoolStar audio stacks: **SOF IPC4 Skylake** (`csaudiosof4skl`) for Skylake / Kaby Lake / '
                'Braswell / Apollo Lake, **SOF** (`csaudiointcsof`) for Gemini Lake and newer, '
                'and **AMD SOF** (`csaudioamdsof`) for AMD Chromebooks.'),
     'codec':  ('Audio codecs',

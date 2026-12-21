@@ -10,7 +10,7 @@ rem    1) codec driver instead of codec\nau8825
 rem         nau8825      (default, CoolStar)
 rem         nau88l25rvp  (Nuvoton reference driver; same ACPI\10508825)
 rem    2) max98390 driver instead of amp\max98390
-rem         max98390       (default, official WHQL 1.0.1.0)
+rem         max98390       (default, official WHQL 1.0.2.0)
 rem         max98390-swap  (Redrix four-speaker channel-swap build 1.0.1.1)
 rem ---------------------------------------------------------------------------
 setlocal enabledelayedexpansion
@@ -103,6 +103,24 @@ if exist "%SRC%\sof_signedlicense.bin" (
 if exist "%SRC%\sof_enable4ch.txt" (
     copy /y "%SRC%\sof_enable4ch.txt" "%DST%\sof_enable4ch.txt" >nul
     if errorlevel 1 echo [warn   ] could not copy sof_enable4ch.txt
+)
+rem Boards with four MAX98390 amplifiers need the 4-channel speaker topology.
+rem csaudiointcsof.sys reads speaker-tplg from
+rem HKLM\SOFTWARE\CoolStar\SOF\TopologyOverride at load time; only a value
+rem containing "max98390" enables the 4-slot TDM path (together with
+rem sof_enable4ch.txt). Count the present PnP amps instead of matching a
+rem specific SMBIOS product name so other 4x MAX98390 boards work too.
+set "AMPCOUNT=0"
+for /f "usebackq delims=" %%N in (`powershell -NoProfile -ExecutionPolicy Bypass -Command "$n = @(Get-PnpDevice -PresentOnly -ErrorAction SilentlyContinue | Where-Object { $_.InstanceId -like 'ACPI\MX98390\*' }).Count; if ($null -eq $n) { 0 } else { $n }" 2^>nul`) do set "AMPCOUNT=%%N"
+if !AMPCOUNT! GEQ 4 (
+    reg add "HKLM\SOFTWARE\CoolStar\SOF\TopologyOverride" /v speaker-tplg /t REG_SZ /d max98390 /f >nul
+    if errorlevel 1 (
+        echo [warn   ] could not set speaker-tplg=max98390
+    ) else (
+        echo [reg    ] !AMPCOUNT!x MX98390 detected, speaker-tplg=max98390
+    )
+) else if !AMPCOUNT! GTR 0 (
+    echo [skip   ] !AMPCOUNT!x MX98390 detected, keeping 2-channel topology
 )
 echo [copy   ] csaudiointcsof extras to System32\Drivers
 exit /b 0

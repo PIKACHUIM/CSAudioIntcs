@@ -1,0 +1,83 @@
+;/*++
+;
+;Copyright (c) cbookdev.  All rights reserved.
+;
+;Module Name:
+;    rt5650.inf
+;
+;Abstract:
+;    INF file for installing the RT5650 Jack Detect Driver 
+;
+;
+;--*/
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = Media
+ClassGuid   = {4d36e96c-e325-11ce-bfc1-08002be10318}
+Provider    = cbookdev & CoolStar
+DriverVer = 03/04/2026,1.0.1.0
+CatalogFile = rt5650.cat
+PnpLockdown=1
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+; ================= Class section =====================
+
+[SourceDisksNames]
+1 = %DiskId1%,,,""
+
+[SourceDisksFiles]
+rt5650.sys  = 1,,
+
+;*****************************************
+; rt5650  Install Section
+;*****************************************
+
+[Manufacturer]
+%StdMfg%=Standard,NTAMD64
+
+; Decorated model section take precedence over undecorated 
+; ones on XP and later.
+[Standard.NTAMD64]
+%rt5650.DeviceDesc%=Rt5650_Device, ACPI\10EC5650
+
+[Rt5650_Device.NT]
+CopyFiles=Drivers_Dir
+
+[Rt5650_Device.NT.HW]
+AddReg=Rt5650_AddReg, Rt5650_AddReg.Configuration.AddReg
+Include=pci.inf
+Needs=PciD3ColdSupported.HW
+
+[Drivers_Dir]
+rt5650.sys
+
+[Rt5650_AddReg]
+; Set to 1 to connect the first interrupt resource found, 0 to leave disconnected
+HKR,Settings,"ConnectInterrupt",0x00010001,0
+HKR,,"UpperFilters",0x00010000,"mshidkmdf"
+
+[Rt5650_AddReg.Configuration.AddReg]
+HKR,,"EnhancedPowerManagementEnabled",0x00010001,1
+
+;-------------- Service installation
+[Rt5650_Device.NT.Services]
+AddService = rt5650,%SPSVCINST_ASSOCSERVICE%, Rt5650_Service_Inst
+
+; -------------- rt5650 driver install sections
+[Rt5650_Service_Inst]
+DisplayName    = %rt5650.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START 
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %12%\rt5650.sys
+LoadOrderGroup = Base
+
+[Strings]
+SPSVCINST_ASSOCSERVICE= 0x00000002
+StdMfg                 = "cbookdev & CoolStar"
+DiskId1                = "ALC5650 Installation Disk #1"
+rt5650.DeviceDesc = "Realtek ALC5650 I2S Audio"
+rt5650.SVCDESC    = "ALC5650 Service"

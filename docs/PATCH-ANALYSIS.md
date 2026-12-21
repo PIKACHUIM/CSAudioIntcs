@@ -14,6 +14,11 @@ python tools/compare-drivers.py reference\originals\csaudiosstavs drivers\audio\
 
 ---
 
+> 2026-12-22 更新：官方已将 AVS 包改名为 `csaudiosof4skl` 1.0.6.0，仓库已同步并按同一规则 patch 12 处 / 64 字节
+>（`6A 02 00 C0`→`00 00 00 00` 4 处，`81 E3 6A 02 00 C0`→`83 E3 00 90 90 90` 8 处）。
+> 下文关于 `csaudiosstavs` 1.0.4.0 的 5 处记录为历史版本，保留备查。
+
+
 ## 一、结论
 
 | | 原始包 | 修补包 |

@@ -18,13 +18,13 @@ Sammlung von Treiberpaketen für Chromebooks/boxes mit Dutzenden seltener Chrome
 
 ## Überblick
 
-Treiberpaket für ChromeBook / ChromeBox mit 36 Treibern und Unterstützung für 171 Hardware-IDs.
+Treiberpaket für ChromeBook / ChromeBox mit 40 Treibern und Unterstützung für 178 Hardware-IDs.
 
 Das Projekt ist für verschiedene Geräte angepasst und enthält spezielle Konfigurationstreiber, unter anderem für Audio.
 
 | Punkt | Inhalt |
 |---|---|
-| Treiber | 36, Unterstützung für 171 Hardware-IDs |
+| Treiber | 40, Unterstützung für 178 Hardware-IDs |
 | Geräte | Audiocontroller, Codecs, Verstärker, Touchpads, Touchscreens, Fingerabdrucksensor, Kameras, EC-Bus, DPTF |
 | Plattformen | Intel Skylake bis Alder Lake, AMD Rembrandt / Phoenix |
 | Dateien | Reine `INF` + `SYS` + `CAT`, keine Archive oder selbstentpackenden Installer |
@@ -79,29 +79,32 @@ Nur x64. Für a64- und x32-Windows gibt es kein Treiberpaket.
 
 | Kategorie | Treiber | Version |
 |---|---|---|
-| Audio | `csaudiosstavs` | 1.0.4.0 |
+| Audio | `csaudiosof4skl` | 1.0.6.0 |
 | Audio | `csaudiointcsof` | 1.0.5.1 |
 | Audio | `csaudioamdsof` | 1.0.1.0 |
-| Audio | `ssm4567` | 1.0.1 |
+| Audio | `ssm4567` | 1.0.2.0 |
 | Codecs | `nau8825` | 1.0.1.0 |
 | Codecs | `nau88l25rvp` | 17.51.14.673 |
-| Codecs | `cs42l42` | 1.0.0.0 |
+| Codecs | `cs42l42` | 1.0.1.0 |
 | Codecs | `da7219` | 1.0.1.0 |
-| Codecs | `rt5682` | 1.0.2.0 |
-| Codecs | `rt5682s` | 1.0.1.0 |
+| Codecs | `rt5682` | 1.0.3.0 |
+| Codecs | `rt5682s` | 1.0.2.0 |
+| Codecs | `rt5650` | 1.0.1.0 |
+| Codecs | `rt5514` | 1.0.1.0 |
+| Codecs | `rt5663` | 1.0.1.0 |
 | Codecs | `croseccodec` | 1.0.1.0 |
 | Verstärker | `max98357a` | 1.0.3.0 |
-| Verstärker | `max98390` | 1.0.1.0 |
+| Verstärker | `max98390` | 1.0.2.0 |
 | Verstärker | `opengmaxcodec` | 1.0.1.0 |
 | Verstärker | `rt1011` | 1.0.1.0 |
-| Verstärker | `rt1015` | 1.0.1.0 |
+| Verstärker | `rt1015` | 1.0.2.0 |
 | Verstärker | `rt1019` | 1.0.0.0 |
 | Bus und System | `acpbus` | 1.0.0.0 |
 | Bus und System | `cbtable` | 1.0.1.0 |
 | Bus und System | `crosecbus` | 2.1.0.0 |
 | Bus und System | `croseci2c` | 1.0.2.0 |
 | Bus und System | `crosectypec` | 1.0.1.0 |
-| Bus und System | `sklhdaudbus` | 1.0.5.0 |
+| Bus und System | `sklhdaudbus` | 1.0.6.0 |
 | Bus und System | `intelpmc` | 1.0.0.0 |
 | Bus und System | `inteltcss` | 1.0.0.0 |
 | Bus und System | `iaLPSS2_SPI` | 30.100.1633.03 |

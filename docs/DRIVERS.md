@@ -9,19 +9,19 @@ it is the same file the installer and uninstaller iterate over.
 
 | | |
 |---|---|
-| packages | 36 |
-| hardware IDs | 171 |
+| packages | 40 |
+| hardware IDs | 178 |
 
 ## Audio controllers
 
-`drivers/audio/` — CoolStar audio stacks: **AVS** (`csaudiosstavs`) for Skylake / Kaby Lake / Braswell / Apollo Lake, **SOF** (`csaudiointcsof`) for Gemini Lake and newer, and **AMD SOF** (`csaudioamdsof`) for AMD Chromebooks.
+`drivers/audio/` — CoolStar audio stacks: **SOF IPC4 Skylake** (`csaudiosof4skl`) for Skylake / Kaby Lake / Braswell / Apollo Lake, **SOF** (`csaudiointcsof`) for Gemini Lake and newer, and **AMD SOF** (`csaudioamdsof`) for AMD Chromebooks.
 
 | package | driver version | provider | class | files |
 |---|---|---|---|---|
 | `csaudioamdsof` | 03/10/2024,1.0.1.0 | CoolStar | MEDIA | 5 |
-| `csaudiointcsof` | 02/18/2026,1.0.5.0 | CoolStar | MEDIA | 8 |
-| `csaudiosstavs` | 11/07/2023,1.0.4.0 | CoolStar | MEDIA | 7 |
-| `ssm4567` | 11/8/2026,1.0.1 | CoolStar | Media | 3 |
+| `csaudiointcsof` | 02/18/2026,1.0.5.1 | CoolStar | MEDIA | 11 |
+| `csaudiosof4skl` | 04/09/2024,1.0.6.0 | CoolStar | MEDIA | 7 |
+| `ssm4567` | 05/03/2024,1.0.2.0 | CoolStar | Media | 3 |
 
 <details><summary><code>csaudioamdsof</code></summary>
 
@@ -48,7 +48,7 @@ CSAUDIO\ADSP&CTLR_VEN_8086&CTLR_DEV_51CA
 
 </details>
 
-<details><summary><code>csaudiosstavs</code></summary>
+<details><summary><code>csaudiosof4skl</code></summary>
 
 ```
 CSAUDIO\ADSP&CTLR_VEN_8086&CTLR_DEV_9D70
@@ -73,12 +73,15 @@ ACPI\INT343B
 | package | driver version | provider | class | files |
 |---|---|---|---|---|
 | `croseccodec` | 04/17/2024,1.0.1.0 | CoolStar | Media | 3 |
-| `cs42l42` | 03/22/2023,1.0.0.0 | CoolStar | Media | 3 |
+| `cs42l42` | 04/17/2024,1.0.1.0 | CoolStar | Media | 3 |
 | `da7219` | 11/07/2023,1.0.1.0 | CoolStar | Media | 3 |
 | `nau8825` | 11/07/2023,1.0.1.0 | CoolStar | Media | 3 |
 | `nau88l25rvp` | 11/30/2015,17.51.14.673 | NuvotonIgx | MEDIA | 4 |
-| `rt5682` | 10/09/2023,1.0.2.0 | CoolStar | Media | 3 |
-| `rt5682s` | 10/09/2023,1.0.1.0 | CoolStar | Media | 3 |
+| `rt5514` | 05/03/2024,1.0.1.0 | CoolStar | Media | 3 |
+| `rt5650` | 03/04/2026,1.0.1.0 | cbookdev & CoolStar | Media | 3 |
+| `rt5663` | 04/17/2024,1.0.1.0 | CoolStar | Media | 3 |
+| `rt5682` | 03/03/2026,1.0.3.0 | CoolStar | Media | 3 |
+| `rt5682s` | 03/03/2026,1.0.2.0 | CoolStar | Media | 3 |
 
 <details><summary><code>croseccodec</code></summary>
 
@@ -120,6 +123,30 @@ ACPI\10508825
 
 </details>
 
+<details><summary><code>rt5514</code></summary>
+
+```
+ACPI\10EC5514
+```
+
+</details>
+
+<details><summary><code>rt5650</code></summary>
+
+```
+ACPI\10EC5650
+```
+
+</details>
+
+<details><summary><code>rt5663</code></summary>
+
+```
+ACPI\10EC5663
+```
+
+</details>
+
 <details><summary><code>rt5682</code></summary>
 
 ```
@@ -143,10 +170,11 @@ ACPI\RTL5682
 | package | driver version | provider | class | files |
 |---|---|---|---|---|
 | `max98357a` | 02/26/2024,1.0.3.0 | CoolStar | Media | 3 |
-| `max98390` | 02/26/2024,1.0.1.0 | CoolStar | Media | 15 |
+| `max98390` | 02/13/2026,1.0.2.0 | CoolStar | Media | 15 |
+| `max98390-swap` | 12/21/2026,1.0.1.1 | CoolStar | Media | 15 |
 | `opengmaxcodec` | 02/26/2024,1.0.1.0 | CoolStar | Media | 3 |
 | `rt1011` | 02/26/2024,1.0.1.0 | CoolStar | Media | 3 |
-| `rt1015` | 10/09/2023,1.0.1.0 | CoolStar | Media | 3 |
+| `rt1015` | 11/15/2025,1.0.2.0 | CoolStar | Media | 3 |
 | `rt1019` | 10/09/2023,1.0.0.0 | CoolStar | Media | 3 |
 
 <details><summary><code>max98357a</code></summary>
@@ -161,6 +189,14 @@ ACPI\RTL1019
 </details>
 
 <details><summary><code>max98390</code></summary>
+
+```
+ACPI\MX98390
+```
+
+</details>
+
+<details><summary><code>max98390-swap</code></summary>
 
 ```
 ACPI\MX98390
@@ -216,7 +252,7 @@ ACPI\10EC1019
 | `iaLPSS2_UART2` | 03/05/2021,5.123.1.1023 | Intel Corporation | System | 3 |
 | `intelpmc` | 03/22/2023,1.0.0.0 | CoolStar | System | 3 |
 | `inteltcss` | 03/22/2023,1.0.0.0 | CoolStar | USB | 3 |
-| `sklhdaudbus` | 05/05/2024,1.0.5.0 | CoolStar | System | 3 |
+| `sklhdaudbus` | 02/15/2026,1.0.6.0 | CoolStar | System | 3 |
 
 <details><summary><code>acpbus</code></summary>
 
@@ -374,7 +410,7 @@ ACPI\INTC105C
 
 </details>
 
-<details><summary><code>sklhdaudbus — 14 IDs</code></summary>
+<details><summary><code>sklhdaudbus — 17 IDs</code></summary>
 
 ```
 PCI\VEN_8086&DEV_9D70&CC_0401
@@ -391,6 +427,9 @@ PCI\VEN_8086&DEV_51CA&CC_0401
 PCI\VEN_8086&DEV_7E28&CC_0401
 PCI\VEN_8086&DEV_7728&CC_0401
 PCI\VEN_8086&DEV_A828&CC_0401
+PCI\VEN_8086&DEV_D328&CC_0401
+PCI\VEN_8086&DEV_E328&CC_0401
+PCI\VEN_8086&DEV_E428&CC_0401
 ```
 
 </details>

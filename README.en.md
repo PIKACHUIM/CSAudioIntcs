@@ -18,13 +18,13 @@ A driver pack for Chromebook and Chromebox, covering dozens of uncommon Chrome d
 
 ## Overview
 
-36 drivers covering 171 hardware IDs.
+40 drivers covering 178 hardware IDs.
 
 The pack is adapted per device and includes the audio-specific hardware setup drivers.
 
 | Item | Detail |
 |---|---|
-| Drivers | 36, covering 171 hardware IDs |
+| Drivers | 40, covering 178 hardware IDs |
 | Devices | Audio controllers, codecs, amplifiers, touchpads, touchscreens, fingerprint, cameras, EC bus, DPTF |
 | Platforms | Intel Skylake through Alder Lake, AMD Rembrandt / Phoenix |
 | Files | Plain `INF` + `SYS` + `CAT`, no archives or self-extracting installers |
@@ -79,29 +79,32 @@ x64 only. a64 and x32 Windows have no matching packages.
 
 | Category | Driver | Version |
 |---|---|---|
-| Audio | `csaudiosstavs` | 1.0.4.0 |
+| Audio | `csaudiosof4skl` | 1.0.6.0 |
 | Audio | `csaudiointcsof` | 1.0.5.1 |
 | Audio | `csaudioamdsof` | 1.0.1.0 |
-| Audio | `ssm4567` | 1.0.1 |
+| Audio | `ssm4567` | 1.0.2.0 |
 | Codecs | `nau8825` | 1.0.1.0 |
 | Codecs | `nau88l25rvp` | 17.51.14.673 |
-| Codecs | `cs42l42` | 1.0.0.0 |
+| Codecs | `cs42l42` | 1.0.1.0 |
 | Codecs | `da7219` | 1.0.1.0 |
-| Codecs | `rt5682` | 1.0.2.0 |
-| Codecs | `rt5682s` | 1.0.1.0 |
+| Codecs | `rt5682` | 1.0.3.0 |
+| Codecs | `rt5682s` | 1.0.2.0 |
+| Codecs | `rt5650` | 1.0.1.0 |
+| Codecs | `rt5514` | 1.0.1.0 |
+| Codecs | `rt5663` | 1.0.1.0 |
 | Codecs | `croseccodec` | 1.0.1.0 |
 | Amplifiers | `max98357a` | 1.0.3.0 |
-| Amplifiers | `max98390` | 1.0.1.0 |
+| Amplifiers | `max98390` | 1.0.2.0 |
 | Amplifiers | `opengmaxcodec` | 1.0.1.0 |
 | Amplifiers | `rt1011` | 1.0.1.0 |
-| Amplifiers | `rt1015` | 1.0.1.0 |
+| Amplifiers | `rt1015` | 1.0.2.0 |
 | Amplifiers | `rt1019` | 1.0.0.0 |
 | Bus and system | `acpbus` | 1.0.0.0 |
 | Bus and system | `cbtable` | 1.0.1.0 |
 | Bus and system | `crosecbus` | 2.1.0.0 |
 | Bus and system | `croseci2c` | 1.0.2.0 |
 | Bus and system | `crosectypec` | 1.0.1.0 |
-| Bus and system | `sklhdaudbus` | 1.0.5.0 |
+| Bus and system | `sklhdaudbus` | 1.0.6.0 |
 | Bus and system | `intelpmc` | 1.0.0.0 |
 | Bus and system | `inteltcss` | 1.0.0.0 |
 | Bus and system | `iaLPSS2_SPI` | 30.100.1633.03 |

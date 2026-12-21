@@ -1,15 +1,14 @@
 # 版本差异
 
-`drivers/` 里的包以能拿到的最新版本为准，但有几个落后上游。核对日期 2026-11-09。
+`drivers/` 里的包以能拿到的最新版本为准，但有几个落后上游。核对日期 2026-12-22。
 
 | 包 | 当前 | 上游 | 没跟上的原因 |
 |---|---|---|---|
-| `csaudiosstavs` | 1.0.4.0（2023-11-07） | 1.0.6（2025-05） | 同上。版本号取自安装包文件名，没有解包核对 |
 | `crostouchpad` | 4.1（2017-08-03） | 4.1.6 | 安装包是反头 NSIS 加 WinLicense，7-Zip 19.00 / 26.04 都不认 |
 | `crostouchscreen` | — | 2.9.5 | 同上 |
 | `cr50` | — | 1.0.1 | 同上 |
 
-Redrix（HP Elite Dragonfly Chromebook 这类 Alder Lake 机型）四扬声器只有两个出声、左右声道相反的问题，在 1.0.5.0 里已修复，仓库从 26.12.01 起带这个版本。排查同类反馈仍可让对方跑 [`scripts/collect-audio-info.ps1`](../scripts/collect-audio-info.ps1)，看 `ACPI\MX98390` 设备数（Redrix 应为 4 个）和 `CoolStar Speaker` 端点的声道数。
+Redrix（HP Elite Dragonfly Chromebook 这类 Alder Lake 机型）四扬声器只有两个出声、左右声道相反的问题，在 1.0.5-1 里已修复，仓库的 csaudiointcsof 1.0.5.1 基于该版本。排查同类反馈仍可让对方跑 [`scripts/collect-audio-info.ps1`](../scripts/collect-audio-info.ps1)，看 `ACPI\MX98390` 设备数（Redrix 应为 4 个）和 `CoolStar Speaker` 端点的声道数。
 
 两个音频包的第三方镜像：
 
@@ -18,7 +17,7 @@ https://archive.org/download/sof_1.0.5.1/csaudiointcsof-1.0.5-1.zip
 https://archive.org/download/csaudiosstavs_202505/csaudiosstavs.zip
 ```
 
-两个 zip 里都带 `gui/GenLicense.exe` 和 `sof-intellicense.txt`，本仓库不分发这两样。
+两个 zip 里都带 `gui/GenLicense.exe` 和许可文本，本仓库不分发这两样。2026-12-22 解包核对：SOF 1.0.5-1 包带 `cs42l42 1.0.1.0`、`rt1015 1.0.2.0`、`rt5682 1.0.3.0`、`rt5682s 1.0.2.0`、`rt5650 1.0.1.0`、`sklhdaudbus 1.0.6.0`、`max98390 1.0.2.0`；AVS 1.0.6 包已改名 `csaudiosof4skl 1.0.6.0`，并带 `ssm4567 1.0.2.0`、`rt5514 1.0.1.0`、`rt5663 1.0.1.0`，仓库均已同步。
 
 `crosecbus` 不算落后：仓库里是 2.1.0.0，比流传的 2.0.6 / 2.0.7 新。
 

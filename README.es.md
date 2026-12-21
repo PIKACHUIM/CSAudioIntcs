@@ -18,13 +18,13 @@ Colección de paquetes de controladores para Chromebook/box, con decenas de cont
 
 ## Descripción general
 
-Paquete de controladores para ChromeBook / ChromeBox con 36 controladores y soporte para 171 identificadores de hardware.
+Paquete de controladores para ChromeBook / ChromeBox con 40 controladores y soporte para 178 identificadores de hardware.
 
 El proyecto está adaptado a distintos dispositivos e incluye controladores de configuración de hardware específicos, como los de audio.
 
 | Elemento | Contenido |
 |---|---|
-| Controladores | 36, con soporte para 171 identificadores de hardware |
+| Controladores | 40, con soporte para 178 identificadores de hardware |
 | Dispositivos | Controladores de audio, códecs, amplificadores, paneles táctiles, pantallas táctiles, huellas dactilares, cámaras, bus EC, DPTF |
 | Plataformas | Intel Skylake a Alder Lake, AMD Rembrandt / Phoenix |
 | Archivos | `INF` + `SYS` + `CAT` sin procesar, sin archivos comprimidos ni instaladores autoextraíbles |
@@ -79,29 +79,32 @@ Solo x64. No hay paquetes para Windows a64 ni x32.
 
 | Categoría | Controlador | Versión |
 |---|---|---|
-| Audio | `csaudiosstavs` | 1.0.4.0 |
+| Audio | `csaudiosof4skl` | 1.0.6.0 |
 | Audio | `csaudiointcsof` | 1.0.5.1 |
 | Audio | `csaudioamdsof` | 1.0.1.0 |
-| Audio | `ssm4567` | 1.0.1 |
+| Audio | `ssm4567` | 1.0.2.0 |
 | Códecs | `nau8825` | 1.0.1.0 |
 | Códecs | `nau88l25rvp` | 17.51.14.673 |
-| Códecs | `cs42l42` | 1.0.0.0 |
+| Códecs | `cs42l42` | 1.0.1.0 |
 | Códecs | `da7219` | 1.0.1.0 |
-| Códecs | `rt5682` | 1.0.2.0 |
-| Códecs | `rt5682s` | 1.0.1.0 |
+| Códecs | `rt5682` | 1.0.3.0 |
+| Códecs | `rt5682s` | 1.0.2.0 |
+| Códecs | `rt5650` | 1.0.1.0 |
+| Códecs | `rt5514` | 1.0.1.0 |
+| Códecs | `rt5663` | 1.0.1.0 |
 | Códecs | `croseccodec` | 1.0.1.0 |
 | Amplificadores | `max98357a` | 1.0.3.0 |
-| Amplificadores | `max98390` | 1.0.1.0 |
+| Amplificadores | `max98390` | 1.0.2.0 |
 | Amplificadores | `opengmaxcodec` | 1.0.1.0 |
 | Amplificadores | `rt1011` | 1.0.1.0 |
-| Amplificadores | `rt1015` | 1.0.1.0 |
+| Amplificadores | `rt1015` | 1.0.2.0 |
 | Amplificadores | `rt1019` | 1.0.0.0 |
 | Bus y sistema | `acpbus` | 1.0.0.0 |
 | Bus y sistema | `cbtable` | 1.0.1.0 |
 | Bus y sistema | `crosecbus` | 2.1.0.0 |
 | Bus y sistema | `croseci2c` | 1.0.2.0 |
 | Bus y sistema | `crosectypec` | 1.0.1.0 |
-| Bus y sistema | `sklhdaudbus` | 1.0.5.0 |
+| Bus y sistema | `sklhdaudbus` | 1.0.6.0 |
 | Bus y sistema | `intelpmc` | 1.0.0.0 |
 | Bus y sistema | `inteltcss` | 1.0.0.0 |
 | Bus y sistema | `iaLPSS2_SPI` | 30.100.1633.03 |

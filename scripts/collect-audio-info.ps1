@@ -69,6 +69,35 @@ foreach ($d in $drv) {
     W ('      version ' + $d.DriverVersion + '  provider ' + $d.DriverProviderName + '  inf ' + $d.InfName)
 }
 
+Sec 'SOF csaudiointcsof switch files'
+$drvDir = Join-Path $env:SystemRoot 'System32\Drivers'
+$enable4ch = Join-Path $drvDir 'sof_enable4ch.txt'
+W ('  sof_enable4ch.txt present: ' + (Test-Path -LiteralPath $enable4ch))
+if (Test-Path -LiteralPath $enable4ch) {
+    $raw = [System.IO.File]::ReadAllText($enable4ch).Trim()
+    W ('  sof_enable4ch.txt content: ' + $raw)
+}
+W ('  intcsof3_vollim.bin present: ' + (Test-Path -LiteralPath (Join-Path $drvDir 'intcsof3_vollim.bin')))
+W ('  sof_signedlicense.bin present: ' + (Test-Path -LiteralPath (Join-Path $drvDir 'sof_signedlicense.bin')))
+$sofSys = Join-Path $drvDir 'csaudiointcsof.sys'
+if (Test-Path -LiteralPath $sofSys) {
+    $vi = (Get-Item -LiteralPath $sofSys).VersionInfo
+    W ('  System32\Drivers\csaudiointcsof.sys version: ' + $vi.FileVersion)
+}
+
+Sec 'SOF topology override'
+$tplgKey = 'HKLM:\SOFTWARE\CoolStar\SOF\TopologyOverride'
+if (Test-Path -LiteralPath $tplgKey) {
+    $tplg = Get-ItemProperty -LiteralPath $tplgKey -ErrorAction SilentlyContinue
+    foreach ($n in 'speaker-tplg', 'hp-tplg', 'dmic-tplg') {
+        $v = $tplg.$n
+        if ($null -eq $v) { $v = '(not set)' }
+        W ('  ' + $n + ' = ' + $v)
+    }
+} else {
+    W '  (key missing)'
+}
+
 Sec 'Driver store (audio related)'
 $pnputil = & pnputil.exe /enum-drivers 2>$null
 $block = @()

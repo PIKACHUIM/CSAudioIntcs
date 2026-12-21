@@ -80,7 +80,7 @@ english.CodecGroup=Audio codec driver (choose one)
 english.CodecNew=New: CoolStar nau8825 (1.0.1.0, 2023) - default, recommended
 english.CodecOld=Old: Nuvoton Nau88L25Rvp reference driver (17.51.14.673, 2015)
 english.AmpGroup=max98390 speaker amplifier (choose one)
-english.AmpOfficial=Default official driver (max98390 1.0.1.0)
+english.AmpOfficial=Default official driver (max98390 1.0.2.0)
 english.AmpSwap=max98390 four-speaker channel swap (test build 1.0.1.1)
 english.SelectCodecRequired=Select one audio codec driver.
 english.SelectAmpRequired=Select one max98390 speaker amplifier driver.
@@ -125,7 +125,7 @@ korean.CodecGroup=오디오 Codec 드라이버 (하나 선택)
 korean.CodecNew=새 버전: CoolStar nau8825 (1.0.1.0, 2023) - 기본, 권장
 korean.CodecOld=이전 버전: Nuvoton Nau88L25Rvp 참조 드라이버 (17.51.14.673, 2015)
 korean.AmpGroup=max98390 스피커 앰프 (하나 선택)
-korean.AmpOfficial=기본 공식 드라이버 (max98390 1.0.1.0)
+korean.AmpOfficial=기본 공식 드라이버 (max98390 1.0.2.0)
 korean.AmpSwap=max98390 4스피커 채널 반전 (테스트 빌드 1.0.1.1)
 korean.SelectCodecRequired=오디오 Codec 드라이버를 하나 선택하세요.
 korean.SelectAmpRequired=max98390 스피커 앰프 드라이버를 하나 선택하세요.
@@ -140,7 +140,7 @@ french.CodecGroup=Pilote de codec audio (choisir un seul)
 french.CodecNew=Nouveau : CoolStar nau8825 (1.0.1.0, 2023) - par défaut, recommandé
 french.CodecOld=Ancien : pilote de référence Nuvoton Nau88L25Rvp (17.51.14.673, 2015)
 french.AmpGroup=Amplificateur de haut-parleurs max98390 (choisir un seul)
-french.AmpOfficial=Pilote officiel par défaut (max98390 1.0.1.0)
+french.AmpOfficial=Pilote officiel par défaut (max98390 1.0.2.0)
 french.AmpSwap=max98390 inversion des canaux quatre haut-parleurs (version de test 1.0.1.1)
 french.SelectCodecRequired=Sélectionnez un pilote de codec audio.
 french.SelectAmpRequired=Sélectionnez un pilote d'amplificateur max98390.
@@ -155,7 +155,7 @@ japanese.CodecGroup=オーディオ Codec ドライバー（1 つ選択）
 japanese.CodecNew=新: CoolStar nau8825（1.0.1.0、2023）— 既定・推奨
 japanese.CodecOld=旧: Nuvoton Nau88L25Rvp リファレンスドライバー（17.51.14.673、2015）
 japanese.AmpGroup=max98390 スピーカーアンプ（1 つ選択）
-japanese.AmpOfficial=既定の公式ドライバー（max98390 1.0.1.0）
+japanese.AmpOfficial=既定の公式ドライバー（max98390 1.0.2.0）
 japanese.AmpSwap=max98390 4 スピーカーチャンネル反転（テストビルド 1.0.1.1）
 japanese.SelectCodecRequired=オーディオ Codec ドライバーを 1 つ選択してください。
 japanese.SelectAmpRequired=max98390 スピーカーアンプドライバーを 1 つ選択してください。
@@ -170,7 +170,7 @@ german.CodecGroup=Audio-Codec-Treiber (einen auswählen)
 german.CodecNew=Neu: CoolStar nau8825 (1.0.1.0, 2023) - Standard, empfohlen
 german.CodecOld=Alt: Nuvoton Nau88L25Rvp Referenztreiber (17.51.14.673, 2015)
 german.AmpGroup=max98390 Lautsprecherverstärker (einen auswählen)
-german.AmpOfficial=Standard-Treiber (offiziell, max98390 1.0.1.0)
+german.AmpOfficial=Standard-Treiber (offiziell, max98390 1.0.2.0)
 german.AmpSwap=max98390 Kanaltausch für vier Lautsprecher (Testbuild 1.0.1.1)
 german.SelectCodecRequired=Wählen Sie einen Audio-Codec-Treiber aus.
 german.SelectAmpRequired=Wählen Sie einen max98390 Lautsprecherverstärker-Treiber aus.
@@ -185,7 +185,7 @@ spanish.CodecGroup=Controlador de códec de audio (elija uno)
 spanish.CodecNew=Nuevo: CoolStar nau8825 (1.0.1.0, 2023) - predeterminado, recomendado
 spanish.CodecOld=Antiguo: controlador de referencia Nuvoton Nau88L25Rvp (17.51.14.673, 2015)
 spanish.AmpGroup=Amplificador de altavoces max98390 (elija uno)
-spanish.AmpOfficial=Controlador oficial predeterminado (max98390 1.0.1.0)
+spanish.AmpOfficial=Controlador oficial predeterminado (max98390 1.0.2.0)
 spanish.AmpSwap=max98390 inversión de canales de cuatro altavoces (compilación de prueba 1.0.1.1)
 spanish.SelectCodecRequired=Seleccione un controlador de códec de audio.
 spanish.SelectAmpRequired=Seleccione un controlador de amplificador max98390.
@@ -200,7 +200,7 @@ portuguese.CodecGroup=Driver de codec de áudio (escolha um)
 portuguese.CodecNew=Novo: CoolStar nau8825 (1.0.1.0, 2023) - padrão, recomendado
 portuguese.CodecOld=Antigo: driver de referência Nuvoton Nau88L25Rvp (17.51.14.673, 2015)
 portuguese.AmpGroup=Amplificador de alto-falantes max98390 (escolha um)
-portuguese.AmpOfficial=Driver oficial padrão (max98390 1.0.1.0)
+portuguese.AmpOfficial=Driver oficial padrão (max98390 1.0.2.0)
 portuguese.AmpSwap=max98390 inversão de canais de quatro alto-falantes (build de teste 1.0.1.1)
 portuguese.SelectCodecRequired=Selecione um driver de codec de áudio.
 portuguese.SelectAmpRequired=Selecione um driver de amplificador max98390.
@@ -215,7 +215,7 @@ italian.CodecGroup=Driver codec audio (scegline uno)
 italian.CodecNew=Nuovo: CoolStar nau8825 (1.0.1.0, 2023) - predefinito, consigliato
 italian.CodecOld=Vecchio: driver di riferimento Nuvoton Nau88L25Rvp (17.51.14.673, 2015)
 italian.AmpGroup=Amplificatore per altoparlanti max98390 (scegline uno)
-italian.AmpOfficial=Driver ufficiale predefinito (max98390 1.0.1.0)
+italian.AmpOfficial=Driver ufficiale predefinito (max98390 1.0.2.0)
 italian.AmpSwap=max98390 inversione dei canali per quattro altoparlanti (build di test 1.0.1.1)
 italian.SelectCodecRequired=Seleziona un driver codec audio.
 italian.SelectAmpRequired=Seleziona un driver amplificatore max98390.
@@ -230,7 +230,7 @@ russian.CodecGroup=Аудиодрайвер codec (выберите один)
 russian.CodecNew=Новый: CoolStar nau8825 (1.0.1.0, 2023) — по умолчанию, рекомендуется
 russian.CodecOld=Старый: эталонный драйвер Nuvoton Nau88L25Rvp (17.51.14.673, 2015)
 russian.AmpGroup=Усилитель динамиков max98390 (выберите один)
-russian.AmpOfficial=Официальный драйвер по умолчанию (max98390 1.0.1.0)
+russian.AmpOfficial=Официальный драйвер по умолчанию (max98390 1.0.2.0)
 russian.AmpSwap=max98390 смена каналов для четырёх динамиков (тестовая сборка 1.0.1.1)
 russian.SelectCodecRequired=Выберите аудиодрайвер codec.
 russian.SelectAmpRequired=Выберите драйвер усилителя max98390.
@@ -245,7 +245,7 @@ arabic.CodecGroup=برنامج تشغيل codec الصوت (اختر واحدً�
 arabic.CodecNew=جديد: CoolStar nau8825 (1.0.1.0، 2023) - افتراضي وموصى به
 arabic.CodecOld=قديم: برنامج تشغيل مرجعي Nuvoton Nau88L25Rvp (17.51.14.673، 2015)
 arabic.AmpGroup=مضخم مكبرات الصوت max98390 (اختر واحدًا)
-arabic.AmpOfficial=برنامج التشغيل الرسمي الافتراضي (max98390 1.0.1.0)
+arabic.AmpOfficial=برنامج التشغيل الرسمي الافتراضي (max98390 1.0.2.0)
 arabic.AmpSwap=max98390 تبديل قنوات مكبرات الصوت الأربعة (إصدار اختباري 1.0.1.1)
 arabic.SelectCodecRequired=اختر برنامج تشغيل codec صوتيًا واحدًا.
 arabic.SelectAmpRequired=اختر برنامج تشغيل مضخم max98390 واحدًا.
@@ -266,6 +266,11 @@ Source: "..\tools\dpinst\*";  DestDir: "{app}\tools\dpinst"; Flags: ignoreversio
 Source: "..\certs\pikachu-certificate-install.exe"; DestDir: "{app}\certs"; Flags: ignoreversion
 ; install / uninstall helpers
 Source: "..\scripts\*.bat";   DestDir: "{app}\scripts";      Flags: ignoreversion
+; csaudiointcsof reads this flag from System32\Drivers at load time. Without
+; it the speaker pipeline stays 2-channel and only the first two MAX98390 amps
+; play on boards like Redrix. install-drivers.bat copies it too; placing it
+; here guarantees it exists even if that copy step is skipped.
+Source: "..\drivers\audio\csaudiointcsof\sof_enable4ch.txt"; DestDir: "{sys}\Drivers"; Flags: ignoreversion 64bit
 ; documentation (all languages) + patch analysis + licence
 Source: "..\README*.md";      DestDir: "{app}";              Flags: ignoreversion
 Source: "..\docs\*.md";       DestDir: "{app}\docs";         Flags: ignoreversion

@@ -18,13 +18,13 @@ Raccolta di pacchetti di driver per Chromebook/box, con decine di driver per dis
 
 ## Panoramica
 
-Pacchetto di driver per ChromeBook / ChromeBox con 36 driver e supporto a 171 ID hardware.
+Pacchetto di driver per ChromeBook / ChromeBox con 40 driver e supporto a 178 ID hardware.
 
 Il progetto è adattato ai diversi dispositivi e include driver di configurazione hardware dedicati, come quelli audio.
 
 | Voce | Contenuto |
 |---|---|
-| Driver | 36, con supporto a 171 ID hardware |
+| Driver | 40, con supporto a 178 ID hardware |
 | Dispositivi | Controller audio, codec, amplificatori, touchpad, touchscreen, impronte digitali, fotocamere, bus EC, DPTF |
 | Piattaforme | Intel Skylake fino ad Alder Lake, AMD Rembrandt / Phoenix |
 | File | `INF` + `SYS` + `CAT` non compressi, senza archivi né programmi di installazione autoestraenti |
@@ -79,29 +79,32 @@ Solo x64. Non esistono pacchetti per Windows a64 e x32.
 
 | Categoria | Driver | Versione |
 |---|---|---|
-| Audio | `csaudiosstavs` | 1.0.4.0 |
+| Audio | `csaudiosof4skl` | 1.0.6.0 |
 | Audio | `csaudiointcsof` | 1.0.5.1 |
 | Audio | `csaudioamdsof` | 1.0.1.0 |
-| Audio | `ssm4567` | 1.0.1 |
+| Audio | `ssm4567` | 1.0.2.0 |
 | Codec | `nau8825` | 1.0.1.0 |
 | Codec | `nau88l25rvp` | 17.51.14.673 |
-| Codec | `cs42l42` | 1.0.0.0 |
+| Codec | `cs42l42` | 1.0.1.0 |
 | Codec | `da7219` | 1.0.1.0 |
-| Codec | `rt5682` | 1.0.2.0 |
-| Codec | `rt5682s` | 1.0.1.0 |
+| Codec | `rt5682` | 1.0.3.0 |
+| Codec | `rt5682s` | 1.0.2.0 |
+| Codec | `rt5650` | 1.0.1.0 |
+| Codec | `rt5514` | 1.0.1.0 |
+| Codec | `rt5663` | 1.0.1.0 |
 | Codec | `croseccodec` | 1.0.1.0 |
 | Amplificatori | `max98357a` | 1.0.3.0 |
-| Amplificatori | `max98390` | 1.0.1.0 |
+| Amplificatori | `max98390` | 1.0.2.0 |
 | Amplificatori | `opengmaxcodec` | 1.0.1.0 |
 | Amplificatori | `rt1011` | 1.0.1.0 |
-| Amplificatori | `rt1015` | 1.0.1.0 |
+| Amplificatori | `rt1015` | 1.0.2.0 |
 | Amplificatori | `rt1019` | 1.0.0.0 |
 | Bus e sistema | `acpbus` | 1.0.0.0 |
 | Bus e sistema | `cbtable` | 1.0.1.0 |
 | Bus e sistema | `crosecbus` | 2.1.0.0 |
 | Bus e sistema | `croseci2c` | 1.0.2.0 |
 | Bus e sistema | `crosectypec` | 1.0.1.0 |
-| Bus e sistema | `sklhdaudbus` | 1.0.5.0 |
+| Bus e sistema | `sklhdaudbus` | 1.0.6.0 |
 | Bus e sistema | `intelpmc` | 1.0.0.0 |
 | Bus e sistema | `inteltcss` | 1.0.0.0 |
 | Bus e sistema | `iaLPSS2_SPI` | 30.100.1633.03 |
