@@ -22,6 +22,14 @@ for /f "usebackq eol=# delims=" %%D in ("%LIST%") do (
     call :remove_one "%%D"
 )
 
+rem The installer may have installed the alternate Nuvoton codec package instead
+rem of the default one (both bind ACPI\10508825). Remove it if present.
+call :remove_one "codec\nau88l25rvp"
+
+rem The installer may have installed the alternate max98390 package instead
+rem of the official one (both bind ACPI\MX98390). Remove it if present.
+call :remove_one "amp\max98390-swap"
+
 rem The bundled CA installer registers its own uninstaller. Drivers are already
 rem gone at this point, so removing the trust is the last step.
 if exist "%ProgramFiles(x86)%\Pikacu Test CA Truster\unins000.exe" (

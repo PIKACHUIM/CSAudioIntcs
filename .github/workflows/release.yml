@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version written into the installer name and the release tag, e.g. 26.11.26"
+        description: "Version written into the installer name and the release tag, e.g. 27.01.01"
         required: true
-        default: "26.11.26"
+        default: "27.01.01"
       prerelease:
         description: "Publish as a pre-release"
         type: boolean

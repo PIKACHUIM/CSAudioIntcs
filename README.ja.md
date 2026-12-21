@@ -8,7 +8,7 @@ Chromebook/box 向けのドライバーパック。数多くの珍しい Chrome 
 
 [ダウンロード](../../releases) · [ドライバー一覧](docs/DRIVERS.md) · [パッチ記録](docs/PATCH-ANALYSIS.md) · [バージョン差](docs/UPSTREAM.md) · [ライセンス](LICENSE)
 
-[简体中文](README.md) · [English](README.en.md) · [繁體中文](README.zh-TW.md) · **日本語**
+[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [**日本語**](README.ja.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
 </div>
 
@@ -78,7 +78,7 @@ x64 のみです。a64 と x32 の Windows には対応するパッケージが�
 | 分類 | ドライバー | バージョン |
 |---|---|---|
 | オーディオ | `csaudiosstavs` | 1.0.4.0 |
-| オーディオ | `csaudiointcsof` | 1.0.5.0 |
+| オーディオ | `csaudiointcsof` | 1.0.5.1 |
 | オーディオ | `csaudioamdsof` | 1.0.1.0 |
 | オーディオ | `ssm4567` | 1.0.1 |
 | Codec | `nau8825` | 1.0.1.0 |
@@ -128,7 +128,7 @@ x64 のみです。a64 と x32 の Windows には対応するパッケージが�
 powershell -ExecutionPolicy Bypass -File scripts\preflight.ps1
 
 ISCC.exe installer\Install.iss
-ISCC.exe /DMyAppVersion=26.11.26 installer\Install.iss
+ISCC.exe /DMyAppVersion=27.01.01 installer\Install.iss
 ```
 
 

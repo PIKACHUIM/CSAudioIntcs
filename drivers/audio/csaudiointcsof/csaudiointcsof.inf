@@ -3,9 +3,8 @@ Signature   = "$Windows NT$"
 Class       = MEDIA
 Provider    = %ProviderName%
 ClassGUID   = {4d36e96c-e325-11ce-bfc1-08002be10318}
-DriverVer = 02/18/2026,1.0.5.0
+DriverVer = 02/18/2026,1.0.5.1
 CatalogFile = csaudiointcsof.cat
-PnpLockDown = 1
 
 [SourceDisksNames]
 222="CSAUDIOINTCSOF Driver Disk","",222

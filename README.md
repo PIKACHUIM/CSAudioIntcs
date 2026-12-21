@@ -8,7 +8,7 @@ Chromebook/box 专用驱动包合集，包括数十种不常见的Chrome设备�
 
 [下载驱动](../../releases) · [驱动清单](docs/DRIVERS.md) · [修补记录](docs/PATCH-ANALYSIS.md) · [版本差异](docs/UPSTREAM.md) · [许可证](LICENSE)
 
-[简体中文](README.md) · [English](README.en.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
+[**简体中文**](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
 </div>
 
@@ -78,7 +78,7 @@ ChromeBook / ChromeBox 专用驱动包，包括36个驱动，支持171个硬件
 | 分类 | 驱动 | 版本 |
 |---|---|---|
 | 音频 | `csaudiosstavs` | 1.0.4.0 |
-| 音频 | `csaudiointcsof` | 1.0.5.0 |
+| 音频 | `csaudiointcsof` | 1.0.5.1 |
 | 音频 | `csaudioamdsof` | 1.0.1.0 |
 | 音频 | `ssm4567` | 1.0.1 |
 | Codec | `nau8825` | 1.0.1.0 |
@@ -128,7 +128,7 @@ ChromeBook / ChromeBox 专用驱动包，包括36个驱动，支持171个硬件
 powershell -ExecutionPolicy Bypass -File scripts\preflight.ps1
 
 ISCC.exe installer\Install.iss
-ISCC.exe /DMyAppVersion=26.11.26 installer\Install.iss
+ISCC.exe /DMyAppVersion=27.01.01 installer\Install.iss
 ```
 
 
