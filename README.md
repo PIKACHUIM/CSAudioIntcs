@@ -75,8 +75,6 @@ ChromeBook / ChromeBox 专用驱动包，包括36个驱动，支持171个硬件
 
 ## 驱动清单
 
-完整版本号和每一条 HWID 在 [docs/DRIVERS.md](docs/DRIVERS.md)，那份文件由 `python tools/gen-driver-docs.py` 从 INF 生成，别手改。
-
 | 分类 | 驱动 | 版本 |
 |---|---|---|
 | 音频 | `csaudiosstavs` | 1.0.4.0 |
@@ -116,7 +114,7 @@ ChromeBook / ChromeBox 专用驱动包，包括36个驱动，支持171个硬件
 | 输入与摄像头 | `ov5675` | 63.22000.0.13186 |
 | 输入与摄像头 | `iaisp64_46xx_ADL` | 63.22000.10.18461 |
 
-`nau88l25rvp` 和 `nau8825` 抢同一个硬件 ID `ACPI\10508825`，默认用 CoolStar 那份，所以它随仓库分发但不进安装清单。安装和卸载都以 [installer/payload.list](installer/payload.list) 为准。
+备注：`nau88l25rvp` 和 `nau8825` 使用同一个硬件 ID `ACPI\10508825`，默认将用 CoolStar 版本
 
 
 
@@ -147,6 +145,6 @@ ISCC.exe /DMyAppVersion=26.11.26 installer\Install.iss
 | `tools/dpinst/dpinst.exe` | Microsoft，随 WDK 分发 |
 | ChromeOS EC、触摸板、摄像头、DPTF 等 | 各自厂商 |
 
-MIT 只覆盖本仓库新增的部分，不改变上面这些组件的授权状态。
+MIT 只覆盖本仓库新增的部分，不变更上面这些组件的授权状态。
 
 本仓库和 Google、CoolStar 以及任何硬件厂商都没有隶属关系。

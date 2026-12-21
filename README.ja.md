@@ -75,8 +75,6 @@ x64 のみです。a64 と x32 の Windows には対応するパッケージが�
 
 ## ドライバー一覧
 
-バージョンと全 HWID は [docs/DRIVERS.md](docs/DRIVERS.md) にあります。このファイルは `python tools/gen-driver-docs.py` が INF から生成するので、手で編集しないでください。
-
 | 分類 | ドライバー | バージョン |
 |---|---|---|
 | オーディオ | `csaudiosstavs` | 1.0.4.0 |
@@ -116,7 +114,7 @@ x64 のみです。a64 と x32 の Windows には対応するパッケージが�
 | 入力とカメラ | `ov5675` | 63.22000.0.13186 |
 | 入力とカメラ | `iaisp64_46xx_ADL` | 63.22000.10.18461 |
 
-`nau88l25rvp` と `nau8825` は同じハードウェア ID `ACPI\10508825` を取り合います。既定では CoolStar 版を使うため、`nau88l25rvp` は同梱されますがインストール対象から外しています。インストールも削除も [installer/payload.list](installer/payload.list) が基準です。
+注記：`nau88l25rvp` と `nau8825` は同じハードウェア ID `ACPI\10508825` を使用します。既定では CoolStar 版が使用されます。
 
 
 
@@ -147,6 +145,6 @@ ISCC.exe /DMyAppVersion=26.11.26 installer\Install.iss
 | `tools/dpinst/dpinst.exe` | Microsoft。WDK に同梱 |
 | ChromeOS EC、タッチパッド、カメラ、DPTF など | 各ベンダー |
 
-MIT が適用されるのはこのリポジトリで追加した部分だけです。上記コンポーネントのライセンスは変わりません。
+MIT が適用されるのはこのリポジトリで追加した部分だけです。上記コンポーネントのライセンスは変更されません。
 
 Google、CoolStar、各ハードウェアベンダーとの提携関係はありません。

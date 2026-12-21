@@ -75,8 +75,6 @@ ChromeBook / ChromeBox 專用驅動包，包含 36 個驅動，支援 171 個硬
 
 ## 驅動清單
 
-完整版本號和每一條 HWID 在 [docs/DRIVERS.md](docs/DRIVERS.md)，那份檔案由 `python tools/gen-driver-docs.py` 從 INF 產生，不要手改。
-
 | 分類 | 驅動 | 版本 |
 |---|---|---|
 | 音訊 | `csaudiosstavs` | 1.0.4.0 |
@@ -116,7 +114,7 @@ ChromeBook / ChromeBox 專用驅動包，包含 36 個驅動，支援 171 個硬
 | 輸入與攝影機 | `ov5675` | 63.22000.0.13186 |
 | 輸入與攝影機 | `iaisp64_46xx_ADL` | 63.22000.10.18461 |
 
-`nau88l25rvp` 和 `nau8825` 搶同一個硬體 ID `ACPI\10508825`，預設用 CoolStar 那份，所以它隨倉庫發佈但不進安裝清單。安裝和移除都以 [installer/payload.list](installer/payload.list) 為準。
+備註：`nau88l25rvp` 和 `nau8825` 使用同一個硬體 ID `ACPI\10508825`，預設將使用 CoolStar 版本
 
 
 
@@ -147,6 +145,6 @@ ISCC.exe /DMyAppVersion=26.11.26 installer\Install.iss
 | `tools/dpinst/dpinst.exe` | Microsoft，隨 WDK 散佈 |
 | ChromeOS EC、觸控板、攝影機、DPTF 等 | 各廠商 |
 
-MIT 只涵蓋本倉庫新增的部分，不改變上面這些元件的授權狀態。
+MIT 只涵蓋本倉庫新增的部分，不變更上面這些元件的授權狀態。
 
 本倉庫和 Google、CoolStar 以及任何硬體廠商都沒有隸屬關係。

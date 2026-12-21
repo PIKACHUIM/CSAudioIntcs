@@ -75,8 +75,6 @@ x64 only. a64 and x32 Windows have no matching packages.
 
 ## Driver list
 
-Full versions and every hardware ID are in [docs/DRIVERS.md](docs/DRIVERS.md). That file is generated from the INFs by `python tools/gen-driver-docs.py`, so edit the generator, not the output.
-
 | Category | Driver | Version |
 |---|---|---|
 | Audio | `csaudiosstavs` | 1.0.4.0 |
@@ -116,7 +114,7 @@ Full versions and every hardware ID are in [docs/DRIVERS.md](docs/DRIVERS.md). T
 | Input and cameras | `ov5675` | 63.22000.0.13186 |
 | Input and cameras | `iaisp64_46xx_ADL` | 63.22000.10.18461 |
 
-`nau88l25rvp` and `nau8825` claim the same hardware ID, `ACPI\10508825`. The CoolStar build is the default, so `nau88l25rvp` ships but stays off the install list. [installer/payload.list](installer/payload.list) drives both install and uninstall.
+Note: `nau88l25rvp` and `nau8825` share the same hardware ID, `ACPI\10508825`; the CoolStar build is used by default.
 
 
 
@@ -147,6 +145,6 @@ The driver binaries belong to their vendors and are not covered by MIT:
 | `tools/dpinst/dpinst.exe` | Microsoft, redistributed with the WDK |
 | ChromeOS EC, touchpad, camera, DPTF drivers | Respective vendors |
 
-MIT covers only what this repository adds. It does not change the licence of anything listed above.
+MIT covers only what this repository adds. It does not alter the licence of anything listed above.
 
 This project is not affiliated with Google, CoolStar or any hardware vendor.
