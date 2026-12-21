@@ -5,9 +5,9 @@
 #
 # It does three things only:
 #   1. checks that test signing is active (otherwise stops and tells you how)
-#   2. copies intcsof3_vollim.bin and the test sof_signedlicense.bin next to
-#      the installed driver (an existing sof_signedlicense.bin is backed up
-#      once to sof_signedlicense.bin.bak)
+#   2. copies intcsof3_vollim.bin, sof_enable4ch.txt and the test
+#      sof_signedlicense.bin next to the installed driver (an existing
+#      sof_signedlicense.bin is backed up once to sof_signedlicense.bin.bak)
 #   3. runs pnputil /add-driver drivers\csaudiointcsof.inf /install
 #
 # It does not touch certificates, the boot configuration, or any trust store.
@@ -16,10 +16,14 @@ $ErrorActionPreference = 'Stop'
 
 $here    = Split-Path -Parent $MyInvocation.MyCommand.Path
 $drivers = Join-Path $here 'drivers'
+if (-not (Test-Path -LiteralPath $drivers)) {
+    $drivers = Join-Path $here '..\drivers\audio\csaudiointcsof'
+}
 $sys     = Join-Path $drivers 'csaudiointcsof.sys'
 $inf     = Join-Path $drivers 'csaudiointcsof.inf'
 $vollim  = Join-Path $drivers 'intcsof3_vollim.bin'
 $license = Join-Path $drivers 'sof_signedlicense.bin'
+$enable4ch = Join-Path $drivers 'sof_enable4ch.txt'
 
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $isAdmin) {
@@ -42,6 +46,7 @@ Write-Host ('  ' + $inf)
 Write-Host ('  ' + $vollim)
 Write-Host ('  ' + $license)
 Write-Host ('  sha256 ' + (Get-FileHash -LiteralPath $license -Algorithm SHA256).Hash.ToLowerInvariant())
+if (Test-Path -LiteralPath $enable4ch) { Write-Host ('  ' + $enable4ch) }
 
 # --- 1) test signing -------------------------------------------------------
 $bcd = & bcdedit.exe /enum '{current}' 2>$null
@@ -87,6 +92,14 @@ if (Test-Path -LiteralPath $dstLicense) {
 }
 Copy-Item -LiteralPath $license -Destination $dstLicense -Force
 Write-Host ('copied ' + $dstLicense)
+
+$dstEnable4ch = Join-Path $dstDir 'sof_enable4ch.txt'
+if (Test-Path -LiteralPath $enable4ch) {
+    Copy-Item -LiteralPath $enable4ch -Destination $dstEnable4ch -Force
+    Write-Host ('copied ' + $dstEnable4ch + ' (4-channel speaker pipeline)')
+} else {
+    Write-Host ('WARNING: ' + $enable4ch + ' not found; the speaker endpoint will stay 2-channel') -ForegroundColor Yellow
+}
 
 # --- 3) install the driver package -----------------------------------------
 Write-Host ''

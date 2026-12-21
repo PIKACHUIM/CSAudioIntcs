@@ -77,8 +77,11 @@ if not "!RC!"=="0" (
 exit /b 0
 
 :copy_intcsof_files
-rem csaudiointcsof.sys reads these two files from System32\Drivers. They are not
+rem csaudiointcsof.sys reads these files from System32\Drivers. They are not
 rem in the INF CopyFiles list, so install them alongside the driver package.
+rem sof_enable4ch.txt switches the speaker pipeline to 4 TDM slots (quad
+rem endpoint); without it only the first two MAX98390 amps get audio and the
+rem woofer pair stays silent on boards like Redrix.
 set "SRC=%ROOT%\drivers\audio\csaudiointcsof"
 set "DST=%SystemRoot%\System32\Drivers"
 if exist "%SRC%\intcsof3_vollim.bin" (
@@ -96,6 +99,10 @@ if exist "%SRC%\sof_signedlicense.bin" (
     )
     copy /y "%SRC%\sof_signedlicense.bin" "%DST%\sof_signedlicense.bin" >nul
     if errorlevel 1 echo [warn   ] could not copy sof_signedlicense.bin
+)
+if exist "%SRC%\sof_enable4ch.txt" (
+    copy /y "%SRC%\sof_enable4ch.txt" "%DST%\sof_enable4ch.txt" >nul
+    if errorlevel 1 echo [warn   ] could not copy sof_enable4ch.txt
 )
 echo [copy   ] csaudiointcsof extras to System32\Drivers
 exit /b 0
