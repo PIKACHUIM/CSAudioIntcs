@@ -58,7 +58,9 @@ system\dptf_acpi
 
 # ---- not installed by default -------------------------------------------
 # codec\nau88l25rvp    Nuvoton reference codec, same HWID as codec\nau8825
-#                      -> mutually exclusive, keep it out of the default run
-#                      (the Inno Setup UI can pick it instead of nau8825; default is nau8825)
-# amp\max98390-swap    Redrix four-speaker channel-swap max98390 (1.0.1.1), same HWID as amp\max98390
-#                      -> mutually exclusive, optional in the Inno Setup UI; default is amp\max98390
+#                      -> mutually exclusive, not selectable in the installer UI
+# amp\max98390-swap    Redrix four-speaker channel-swap max98390 (1.0.1.1),
+#                      same HWID as amp\max98390 -> legacy set reversal option
+# amp\max98390-swap-1.0.2.1
+#                      Redrix four-speaker channel-swap max98390 (1.0.2.1),
+#                      same HWID as amp\max98390 -> current set reversal option

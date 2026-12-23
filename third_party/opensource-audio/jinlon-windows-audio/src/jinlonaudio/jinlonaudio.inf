@@ -1,0 +1,279 @@
+;
+; jinlonaudio.inf - SOF audio for HP Elite c1030 Chromebook (Google Jinlon, Comet Lake)
+; Speakers via SOF DSP pipeline 7 (SSP1 -> MAX98357A).
+; Based on Microsoft SimpleAudioSample (MS-PL).
+;
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = MEDIA
+Provider    = %ProviderName%
+ClassGUID   = {4d36e96c-e325-11ce-bfc1-08002be10318}
+DriverVer   = 11/27/2026,1.4.0.0
+CatalogFile = jinlonaudio.cat
+PnpLockDown = 1
+
+[SourceDisksNames]
+222 = %DiskName%,"",222
+
+[SourceDisksFiles]
+jinlonaudio.sys = 222
+jinlonapo.dll   = 222
+sof-cml.ri      = 222
+
+[SignatureAttributes]
+jinlonaudio.sys = SignatureAttributes.DRM
+
+[SignatureAttributes.DRM]
+DRMLevel = 1300
+
+[SignatureAttributes.PETrust]
+PETrust = true
+
+[Manufacturer]
+%MfgName% = JINLON,NT$ARCH$.10.0...19041
+
+[JINLON.NT$ARCH$.10.0...19041]
+%JINLON.DeviceDesc% = JINLON_SA, CSAUDIO\ADSP&CTLR_VEN_8086&CTLR_DEV_02C8
+
+[DestinationDirs]
+JINLON_SA.CopyList = 13          ; DriverStore (run from package)
+JINLON_SA.FwList   = 12,jinlonsof ; %SystemRoot%\System32\drivers\jinlonsof (JSOF_FW_PATH)
+
+[JINLON_SA.CopyList]
+jinlonaudio.sys
+jinlonapo.dll
+
+[JINLON_SA.FwList]
+sof-cml.ri
+
+[JINLON_SA.AddReg]
+HKR,,AssociatedFilters,,"wdmaud,swmidi,redbook"
+HKR,,Driver,,jinlonaudio.sys
+HKR,Drivers,SubClasses,,"wave,midi,mixer"
+HKR,Drivers\wave\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\midi\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\mixer\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\wave\wdmaud.drv,Description,,%JINLON.DeviceDesc%
+HKR,Drivers\mixer\wdmaud.drv,Description,,%JINLON.DeviceDesc%
+; PortCls runtime idle: power down the DSP to D3 after 10 s idle (battery & AC)
+HKR,PowerSettings,ConservationIdleTime,1,0a,00,00,00
+HKR,PowerSettings,PerformanceIdleTime,1,0a,00,00,00
+HKR,PowerSettings,IdlePowerState,1,03,00,00,00
+; Jinlon Speaker 3-Band DRC APO (COM + AudioEngine registration)
+HKCR,CLSID\%JINLON_APO_CLSID%,,,%JINLON_APO_FriendlyName%
+HKCR,CLSID\%JINLON_APO_CLSID%\InprocServer32,,0x00020000,%13%\jinlonapo.dll
+HKCR,CLSID\%JINLON_APO_CLSID%\InprocServer32,ThreadingModel,,"Both"
+HKCR,AudioEngine\AudioProcessingObjects\%JINLON_APO_CLSID%,"FriendlyName",,%JINLON_APO_FriendlyName%
+HKCR,AudioEngine\AudioProcessingObjects\%JINLON_APO_CLSID%,"Copyright",,"Jinlon Windows Audio Contributors"
+HKCR,AudioEngine\AudioProcessingObjects\%JINLON_APO_CLSID%,"MajorVersion",0x00010001,1
+HKCR,AudioEngine\AudioProcessingObjects\%JINLON_APO_CLSID%,"MinorVersion",0x00010001,0
+HKCR,AudioEngine\AudioProcessingObjects\%JINLON_APO_CLSID%,"Flags",0x00010001,0x0000000d
+HKCR,AudioEngine\AudioProcessingObjects\%JINLON_APO_CLSID%,"MinInputConnections",0x00010001,1
+HKCR,AudioEngine\AudioProcessingObjects\%JINLON_APO_CLSID%,"MaxInputConnections",0x00010001,1
+HKCR,AudioEngine\AudioProcessingObjects\%JINLON_APO_CLSID%,"MinOutputConnections",0x00010001,1
+HKCR,AudioEngine\AudioProcessingObjects\%JINLON_APO_CLSID%,"MaxOutputConnections",0x00010001,1
+HKCR,AudioEngine\AudioProcessingObjects\%JINLON_APO_CLSID%,"MaxInstances",0x00010001,0xffffffff
+HKCR,AudioEngine\AudioProcessingObjects\%JINLON_APO_CLSID%,"NumAPOInterfaces",0x00010001,1
+HKCR,AudioEngine\AudioProcessingObjects\%JINLON_APO_CLSID%,"APOInterface0",,"{FD7F2B29-24D0-4B5C-B177-592C39F9CA10}"
+; Register Jinlon Built-in DMIC Noise Suppression APO (same jinlonapo.dll)
+HKCR,CLSID\%JINLON_MIC_APO_CLSID%,,,%JINLON_MIC_APO_FriendlyName%
+HKCR,CLSID\%JINLON_MIC_APO_CLSID%\InprocServer32,,,%13%\jinlonapo.dll
+HKCR,CLSID\%JINLON_MIC_APO_CLSID%\InprocServer32,"ThreadingModel",,"Both"
+HKCR,AudioEngine\AudioProcessingObjects\%JINLON_MIC_APO_CLSID%,"FriendlyName",,%JINLON_MIC_APO_FriendlyName%
+HKCR,AudioEngine\AudioProcessingObjects\%JINLON_MIC_APO_CLSID%,"Copyright",,"Jinlon Windows Audio Contributors"
+HKCR,AudioEngine\AudioProcessingObjects\%JINLON_MIC_APO_CLSID%,"MajorVersion",0x00010001,1
+HKCR,AudioEngine\AudioProcessingObjects\%JINLON_MIC_APO_CLSID%,"MinorVersion",0x00010001,0
+HKCR,AudioEngine\AudioProcessingObjects\%JINLON_MIC_APO_CLSID%,"Flags",0x00010001,0x0000000d
+HKCR,AudioEngine\AudioProcessingObjects\%JINLON_MIC_APO_CLSID%,"MinInputConnections",0x00010001,1
+HKCR,AudioEngine\AudioProcessingObjects\%JINLON_MIC_APO_CLSID%,"MaxInputConnections",0x00010001,1
+HKCR,AudioEngine\AudioProcessingObjects\%JINLON_MIC_APO_CLSID%,"MinOutputConnections",0x00010001,1
+HKCR,AudioEngine\AudioProcessingObjects\%JINLON_MIC_APO_CLSID%,"MaxOutputConnections",0x00010001,1
+HKCR,AudioEngine\AudioProcessingObjects\%JINLON_MIC_APO_CLSID%,"MaxInstances",0x00010001,0xffffffff
+HKCR,AudioEngine\AudioProcessingObjects\%JINLON_MIC_APO_CLSID%,"NumAPOInterfaces",0x00010001,1
+HKCR,AudioEngine\AudioProcessingObjects\%JINLON_MIC_APO_CLSID%,"APOInterface0",,"{FD7F2B29-24D0-4B5C-B177-592C39F9CA10}"
+
+[JINLON.I.WaveSpeaker]
+AddReg = JINLON.I.WaveSpeaker.AddReg
+
+[JINLON.I.WaveSpeaker.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%JINLON.WaveSpeaker.szPname%
+
+[JINLON.I.TopologySpeaker]
+DelReg = JINLON.I.TopologySpeaker.DelReg
+AddReg = JINLON.I.TopologySpeaker.AddReg
+
+[JINLON.I.TopologySpeaker.DelReg]
+HKR,FX\0,%PKEY_FX_EndpointEffectClsid%
+HKR,FX\0,%PKEY_EFX_ProcessingModes_Supported_For_Streaming%
+
+[JINLON.I.TopologySpeaker.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%JINLON.TopologySpeaker.szPname%
+HKR,EP\0,%PKEY_AudioEndpoint_Association%,,%KSNODETYPE_ANY%
+HKR,EP\0,%PKEY_AudioEndpoint_Supports_EventDriven_Mode%,0x00010001,0x1
+; Windows inbox Audio Enhancements (Loudness Equalization / light DRC) for Speakers
+HKR,FX\0,%PKEY_ItemNameDisplay%,,%FX_FriendlyName%
+HKR,FX\0,%PKEY_FX_StreamEffectClsid%,,%FX_STREAM_CLSID%
+HKR,FX\0,%PKEY_FX_ModeEffectClsid%,,%JINLON_APO_CLSID%
+HKR,FX\0,%PKEY_FX_UiClsid%,,%FX_UI_CLSID%
+HKR,FX\0,%PKEY_FX_Association%,,%KSNODETYPE_ANY%
+HKR,FX\0,%PKEY_SFX_ProcessingModes_Supported_For_Streaming%,0x00010000,%AUDIO_SIGNALPROCESSINGMODE_DEFAULT%
+HKR,FX\0,%PKEY_MFX_ProcessingModes_Supported_For_Streaming%,0x00010000,%AUDIO_SIGNALPROCESSINGMODE_DEFAULT%
+
+[JINLON.I.WaveDmic]
+AddReg = JINLON.I.WaveDmic.AddReg
+
+[JINLON.I.WaveDmic.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%JINLON.WaveDmic.szPname%
+
+[JINLON.I.TopologyDmic]
+AddReg = JINLON.I.TopologyDmic.AddReg
+
+[JINLON.I.TopologyDmic.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%JINLON.TopologyDmic.szPname%
+HKR,EP\0,%PKEY_AudioEndpoint_Association%,,%KSNODETYPE_ANY%
+HKR,EP\0,%PKEY_AudioEndpoint_Supports_EventDriven_Mode%,0x00010001,0x1
+; Built-in DMIC 4-band Adaptive Noise Suppression APO (bypassable via Disable all enhancements or Tray)
+HKR,FX\0,%PKEY_ItemNameDisplay%,,%JINLON_MIC_APO_FriendlyName%
+HKR,FX\0,%PKEY_FX_ModeEffectClsid%,,%JINLON_MIC_APO_CLSID%
+HKR,FX\0,%PKEY_FX_Association%,,%KSNODETYPE_ANY%
+HKR,FX\0,%PKEY_MFX_ProcessingModes_Supported_For_Streaming%,0x00010000,%AUDIO_SIGNALPROCESSINGMODE_DEFAULT%,%AUDIO_SIGNALPROCESSINGMODE_COMMUNICATIONS%,%AUDIO_SIGNALPROCESSINGMODE_SPEECH%
+
+[JINLON.I.WaveHeadsetMic]
+AddReg = JINLON.I.WaveHeadsetMic.AddReg
+
+[JINLON.I.WaveHeadsetMic.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%JINLON.WaveHeadsetMic.szPname%
+
+[JINLON.I.TopologyHeadsetMic]
+AddReg = JINLON.I.TopologyHeadsetMic.AddReg
+
+[JINLON.I.TopologyHeadsetMic.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%JINLON.TopologyHeadsetMic.szPname%
+HKR,EP\0,%PKEY_AudioEndpoint_Association%,,%KSNODETYPE_ANY%
+HKR,EP\0,%PKEY_AudioEndpoint_Supports_EventDriven_Mode%,0x00010001,0x1
+
+[JINLON.I.WaveHeadphone]
+AddReg = JINLON.I.WaveHeadphone.AddReg
+
+[JINLON.I.WaveHeadphone.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%JINLON.WaveHeadphone.szPname%
+
+[JINLON.I.TopologyHeadphone]
+AddReg = JINLON.I.TopologyHeadphone.AddReg
+
+[JINLON.I.TopologyHeadphone.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%JINLON.TopologyHeadphone.szPname%
+HKR,EP\0,%PKEY_AudioEndpoint_Association%,,%KSNODETYPE_ANY%
+HKR,EP\0,%PKEY_AudioEndpoint_Supports_EventDriven_Mode%,0x00010001,0x1
+
+[JINLON_SA.NT]
+Include  = ks.inf, wdmaudio.inf
+Needs    = KS.Registration, WDMAUDIO.Registration
+CopyFiles = JINLON_SA.CopyList, JINLON_SA.FwList
+AddReg   = JINLON_SA.AddReg
+
+[JINLON_SA.NT.Interfaces]
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_WaveSpeaker%,     JINLON.I.WaveSpeaker
+AddInterface = %KSCATEGORY_RENDER%,   %KSNAME_WaveSpeaker%,     JINLON.I.WaveSpeaker
+AddInterface = %KSCATEGORY_REALTIME%, %KSNAME_WaveSpeaker%,     JINLON.I.WaveSpeaker
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_TopologySpeaker%, JINLON.I.TopologySpeaker
+AddInterface = %KSCATEGORY_TOPOLOGY%, %KSNAME_TopologySpeaker%, JINLON.I.TopologySpeaker
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_WaveHeadphone%,     JINLON.I.WaveHeadphone
+AddInterface = %KSCATEGORY_RENDER%,   %KSNAME_WaveHeadphone%,     JINLON.I.WaveHeadphone
+AddInterface = %KSCATEGORY_REALTIME%, %KSNAME_WaveHeadphone%,     JINLON.I.WaveHeadphone
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_TopologyHeadphone%, JINLON.I.TopologyHeadphone
+AddInterface = %KSCATEGORY_TOPOLOGY%, %KSNAME_TopologyHeadphone%, JINLON.I.TopologyHeadphone
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_WaveHeadsetMic%,     JINLON.I.WaveHeadsetMic
+AddInterface = %KSCATEGORY_CAPTURE%,  %KSNAME_WaveHeadsetMic%,     JINLON.I.WaveHeadsetMic
+AddInterface = %KSCATEGORY_REALTIME%, %KSNAME_WaveHeadsetMic%,     JINLON.I.WaveHeadsetMic
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_TopologyHeadsetMic%, JINLON.I.TopologyHeadsetMic
+AddInterface = %KSCATEGORY_TOPOLOGY%, %KSNAME_TopologyHeadsetMic%, JINLON.I.TopologyHeadsetMic
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_WaveDmic%,     JINLON.I.WaveDmic
+AddInterface = %KSCATEGORY_CAPTURE%,  %KSNAME_WaveDmic%,     JINLON.I.WaveDmic
+AddInterface = %KSCATEGORY_REALTIME%, %KSNAME_WaveDmic%,     JINLON.I.WaveDmic
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_TopologyDmic%, JINLON.I.TopologyDmic
+AddInterface = %KSCATEGORY_TOPOLOGY%, %KSNAME_TopologyDmic%, JINLON.I.TopologyDmic
+
+[JINLON_SA.NT.Services]
+AddService = jinlonaudio, 0x00000002, jinlonaudio_Service_Inst
+
+[jinlonaudio_Service_Inst]
+DisplayName   = %JINLON.SvcDesc%
+ServiceType   = 1
+StartType     = 3
+ErrorControl  = 1
+ServiceBinary = %13%\jinlonaudio.sys
+
+[JINLON_SA.NT.HW]
+AddReg = AUDIOHW.AddReg
+
+[AUDIOHW.AddReg]
+HKR,,DeviceType,0x10001,0x0000001D
+HKR,,Security,,"D:P(A;;GA;;;SY)(A;;GRGWGX;;;BA)(A;;GRGWGX;;;WD)(A;;GRGWGX;;;RC)"
+
+[JINLON_SA.NT.Wdf]
+KmdfService = jinlonaudio, JINLON_SA_WdfSect
+
+[JINLON_SA_WdfSect]
+KmdfLibraryVersion = 1.15
+
+[Strings]
+KSNAME_WaveSpeaker     = "WaveSpeaker"
+KSNAME_TopologySpeaker = "TopologySpeaker"
+KSNAME_WaveHeadphone     = "WaveHeadphone"
+KSNAME_TopologyHeadphone = "TopologyHeadphone"
+KSNAME_WaveHeadsetMic     = "WaveHeadsetMic"
+KSNAME_TopologyHeadsetMic = "TopologyHeadsetMic"
+KSNAME_WaveDmic           = "WaveDmic2"
+KSNAME_TopologyDmic       = "TopologyDmic2"
+Proxy.CLSID            = "{17CCA71B-ECD7-11D0-B908-00A0C9223196}"
+KSCATEGORY_AUDIO       = "{6994AD04-93EF-11D0-A3CC-00A0C9223196}"
+KSCATEGORY_RENDER      = "{65E8773E-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_CAPTURE     = "{65E8773D-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_REALTIME    = "{EB115FFC-10C8-4964-831D-6DCB02E6F23F}"
+KSCATEGORY_TOPOLOGY    = "{DDA54A40-1E4C-11D1-A050-405705C10000}"
+KSNODETYPE_ANY         = "{00000000-0000-0000-0000-000000000000}"
+PKEY_AudioEndpoint_Association               = "{1DA5D803-D492-4EDD-8C23-E0C0FFEE7F0E},2"
+PKEY_AudioEndpoint_Supports_EventDriven_Mode = "{1DA5D803-D492-4EDD-8C23-E0C0FFEE7F0E},7"
+PKEY_ItemNameDisplay                         = "{B725F130-47EF-101A-A5F1-02608C9EEBAC},10"
+PKEY_FX_Association                          = "{D04E05A6-594B-4fb6-A80D-01AF5EED7D1D},0"
+PKEY_FX_UiClsid                              = "{D04E05A6-594B-4fb6-A80D-01AF5EED7D1D},3"
+PKEY_FX_StreamEffectClsid                    = "{D04E05A6-594B-4fb6-A80D-01AF5EED7D1D},5"
+PKEY_FX_ModeEffectClsid                      = "{D04E05A6-594B-4fb6-A80D-01AF5EED7D1D},6"
+PKEY_FX_EndpointEffectClsid                  = "{D04E05A6-594B-4fb6-A80D-01AF5EED7D1D},7"
+PKEY_SFX_ProcessingModes_Supported_For_Streaming = "{D3993A3F-99C2-4402-B5EC-A92A0367664B},5"
+PKEY_MFX_ProcessingModes_Supported_For_Streaming = "{D3993A3F-99C2-4402-B5EC-A92A0367664B},6"
+PKEY_EFX_ProcessingModes_Supported_For_Streaming = "{D3993A3F-99C2-4402-B5EC-A92A0367664B},7"
+AUDIO_SIGNALPROCESSINGMODE_DEFAULT           = "{C18E2F7E-933D-4965-B7D1-1EEF228D2AF3}"
+AUDIO_SIGNALPROCESSINGMODE_COMMUNICATIONS    = "{98951333-B9CD-48B1-A0A3-FF40682D73F7}"
+AUDIO_SIGNALPROCESSINGMODE_SPEECH            = "{FC1CFC9B-B9D6-4CFA-B5E0-4BB2166878B2}"
+FX_UI_CLSID                                  = "{5860E1C5-F95C-4a7a-8EC8-8AEF24F379A1}"
+FX_STREAM_CLSID                              = "{62dc1a93-ae24-464c-a43e-452f824c4250}"
+FX_MODE_CLSID                                = "{637c490d-eee3-4c0a-973f-371958802da2}"
+FX_FriendlyName                              = "Microsoft Audio Home Theater Effects"
+JINLON_APO_CLSID                             = "{7A4C8F21-9E3B-4D12-B65A-3C8E1D2F4A90}"
+JINLON_APO_FriendlyName                      = "Jinlon Speaker DRC APO"
+JINLON_MIC_APO_CLSID                         = "{8B5D9E32-1F4C-4A23-9C7B-4D9F2E3A5B01}"
+JINLON_MIC_APO_FriendlyName                  = "Jinlon Mic Noise Suppression APO"
+ProviderName = "jinlon-dev"
+MfgName      = "jinlon-dev"
+DiskName     = "jinlonaudio Installation Disk"
+JINLON.DeviceDesc              = "Jinlon SOF Audio (Intel SST DSP)"
+JINLON.SvcDesc                 = "Jinlon SOF Audio Driver"
+JINLON.WaveSpeaker.szPname     = "Speakers"
+JINLON.TopologySpeaker.szPname = "Speakers Topology"
+JINLON.WaveHeadphone.szPname     = "Headphones"
+JINLON.TopologyHeadphone.szPname = "Headphones Topology"
+JINLON.WaveHeadsetMic.szPname     = "Headset Microphone"
+JINLON.TopologyHeadsetMic.szPname = "Headset Microphone Topology"
+JINLON.WaveDmic.szPname           = "Internal Microphone"
+JINLON.TopologyDmic.szPname       = "Internal Microphone Topology"

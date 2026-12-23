@@ -1,0 +1,7 @@
+LIBRARY lenovo14eapo
+EXPORTS
+    DllGetClassObject PRIVATE
+    DllCanUnloadNow PRIVATE
+    DllRegisterServer PRIVATE
+    DllUnregisterServer PRIVATE
+    Lenovo14eApoTelemetry DATA PRIVATE

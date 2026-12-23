@@ -41,6 +41,7 @@ certutil -dump .\drivers\audio\csaudiosof4skl\csaudiosof4skl.cat
 | `amp/rt1015` | Microsoft WHQL | 有 | — |
 | `amp/rt1019` | Microsoft WHQL | 有 | — |
 | `amp/max98390-swap` | 第三方 | 有 | **需要** |
+| `amp/max98390-swap-1.0.2.1` | 第三方 | 有 | **需要** |
 | `audio/csaudioamdsof` | 第三方 | 有 | **需要** |
 | `audio/csaudiointcsof` | 第三方 | 有 | **需要** |
 | `audio/csaudiosof4skl` | 第三方 | 有 | **需要** |
@@ -75,12 +76,13 @@ certutil -dump .\drivers\audio\csaudiosof4skl\csaudiosof4skl.cat
 | `input/crostouchpad-synaptics` | 第三方 | 有 | — |
 | `system/dptf_acpi` | Microsoft WHQL | 有 | — |
 
-### 需要导入根的 7 个
+### 需要导入根的 8 个
 
 ```
-amp/max98390-swap         audio/csaudiosof4skl      audio/csaudiointcsof
-audio/csaudioamdsof       bus/intelpmc              bus/inteltcss
-input/crosfingerprint
+amp/max98390-swap         amp/max98390-swap-1.0.2.1
+audio/csaudiosof4skl      audio/csaudiointcsof
+audio/csaudioamdsof       bus/intelpmc
+bus/inteltcss             input/crosfingerprint
 ```
 
 这七个的 `.sys` 嵌入签名本身是完整的，问题只出在 catalog 的时间戳链。

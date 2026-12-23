@@ -1,0 +1,29 @@
+# Build outputs
+x64/
+x86/
+ARM64/
+Debug/
+Release/
+*.obj
+*.pdb
+*.idb
+*.ilk
+*.tlog
+*.log
+*.lastbuildstate
+*.recipe
+*.exe
+*.sys
+*.cat
+
+# Visual Studio / NuGet / WDK packages
+.vs/
+*.user
+*.suo
+packages/
+
+# Private signing keys (NEVER commit)
+*.pfx
+*.pvk
+*.key
+*.snk

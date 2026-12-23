@@ -1,0 +1,3 @@
+<Project>
+  <Import Project="$(JsofPackages)\Microsoft.Windows.SDK.CPP.10.0.26100.6584\build\native\Microsoft.Windows.SDK.cpp.targets" />
+</Project>

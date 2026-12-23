@@ -32,6 +32,8 @@ CATEGORY = {
 }
 NOT_DEFAULT = {
     'nau88l25rvp': 'Nuvoton reference codec, binds the same `ACPI\\10508825` as `nau8825` — mutually exclusive',
+    'max98390-swap': 'Legacy channel-reversal max98390 1.0.1.1 (`UID^1`), selected by the installer reverse option for the legacy set',
+    'max98390-swap-1.0.2.1': 'Channel-reversal max98390 1.0.2.1 (`UID^1`), selected by the installer reverse option for the new set',
 }
 
 

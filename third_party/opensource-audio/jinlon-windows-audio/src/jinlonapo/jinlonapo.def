@@ -1,0 +1,4 @@
+LIBRARY jinlonapo
+EXPORTS
+    DllCanUnloadNow     PRIVATE
+    DllGetClassObject   PRIVATE

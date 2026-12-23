@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  jinlonaudio: PortCls/WaveRT audio driver for the Comet Lake SOF DSP (HP Elite c1030 / Jinlon).
+  PortCls/KS parts are derived from Microsoft's SimpleAudioSample (MS-PL, see LICENSE-MS-PL.txt).
+  DSP parts (jinlonsof\*.c) are ports of Linux SOF code used under BSD-3-Clause.
+-->
+<Project DefaultTargets="Build" ToolsVersion="12.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{8A7E2C51-4B3D-4F6E-9C1A-7D2E3F4A5B6C}</ProjectGuid>
+    <TemplateGuid>{1bc93793-694f-48fe-9372-81e2b05556fd}</TemplateGuid>
+    <RootNamespace>jinlonaudio</RootNamespace>
+    <ProjectName>jinlonaudio</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <TargetVersion>Windows10</TargetVersion>
+    <PlatformToolset>WindowsKernelModeDriver10.0</PlatformToolset>
+    <ConfigurationType>Driver</ConfigurationType>
+    <DriverType>KMDF</DriverType>
+    <DriverTargetPlatform>Universal</DriverTargetPlatform>
+    <KMDF_VERSION_MAJOR>1</KMDF_VERSION_MAJOR>
+    <KMDF_VERSION_MINOR>15</KMDF_VERSION_MINOR>
+    <Driver_SpectreMitigation>Spectre</Driver_SpectreMitigation>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <TargetName>jinlonaudio</TargetName>
+    <DebuggerFlavor>DbgengKernelDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories);$(DDK_INC_PATH);Inc;Filters;Utilities;Main;..\jinlonsof\jinlonsof</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);_WIN32;UNICODE;_UNICODE;PC_IMPLEMENTATION;DEBUG_LEVEL=DEBUGLVL_TERSE;_USE_WAVERT_;_USE_IPortClsRuntimePower;_NEW_DELETE_OPERATORS_</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>%(AdditionalDependencies);$(DDK_LIB_PATH)\portcls.lib;$(DDK_LIB_PATH)\stdunk.lib;$(DDK_LIB_PATH)\libcntpr.lib</AdditionalDependencies>
+    </Link>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories);$(DDK_INC_PATH)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Inf>
+      <TimeStamp>1.4.0</TimeStamp>
+    </Inf>
+    <DriverSign>
+      <FileDigestAlgorithm>SHA256</FileDigestAlgorithm>
+    </DriverSign>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Main\adapter.cpp" />
+    <ClCompile Include="Main\basetopo.cpp" />
+    <ClCompile Include="Main\common.cpp" />
+    <ClCompile Include="Main\mintopo.cpp" />
+    <ClCompile Include="Main\minwavert.cpp" />
+    <ClCompile Include="Main\minwavertstream.cpp" />
+    <ClCompile Include="Main\NewDelete.cpp" />
+    <ClCompile Include="Filters\speakertopo.cpp" />
+    <ClCompile Include="Filters\headphonetopo.cpp" />
+    <ClCompile Include="Filters\headsetmictopo.cpp" />
+    <ClCompile Include="Filters\dmictopo.cpp" />
+    <ClCompile Include="Filters\micarraytopo.cpp" />
+    <ClCompile Include="Utilities\hw.cpp" />
+    <ClCompile Include="Utilities\kshelper.cpp" />
+    <ClCompile Include="Utilities\savedata.cpp" />
+    <ClCompile Include="Utilities\ToneGenerator.cpp" />
+    <ClCompile Include="..\jinlonsof\jinlonsof\jsof.c"><CompileAs>CompileAsC</CompileAs></ClCompile>
+    <ClCompile Include="..\jinlonsof\jinlonsof\dsp.c"><CompileAs>CompileAsC</CompileAs></ClCompile>
+    <ClCompile Include="..\jinlonsof\jinlonsof\ipc.c"><CompileAs>CompileAsC</CompileAs></ClCompile>
+    <ClCompile Include="..\jinlonsof\jinlonsof\csaudio.c"><CompileAs>CompileAsC</CompileAs></ClCompile>
+    <ClCompile Include="..\jinlonsof\jinlonsof\jack.c"><CompileAs>CompileAsC</CompileAs></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Main\SimpleAudioSample.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Inf Include="jinlonaudio.inf" />
+  </ItemGroup>
+  <ItemGroup>
+    <FilesToPackage Include="$(TargetPath)" />
+    <FilesToPackage Include="@(Inf->'%(CopyOutput)')" Condition="'@(Inf)'!=''" />
+    <FilesToPackage Include="..\jinlonsof\firmware\sof-cml.ri" />
+    <FilesToPackage Include="..\jinlonapo\jinlonapo.dll" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

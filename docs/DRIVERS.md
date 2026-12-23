@@ -9,8 +9,8 @@ it is the same file the installer and uninstaller iterate over.
 
 | | |
 |---|---|
-| packages | 40 |
-| hardware IDs | 178 |
+| packages | 41 |
+| hardware IDs | 179 |
 
 ## Audio controllers
 
@@ -19,7 +19,7 @@ it is the same file the installer and uninstaller iterate over.
 | package | driver version | provider | class | files |
 |---|---|---|---|---|
 | `csaudioamdsof` | 03/10/2024,1.0.1.0 | CoolStar | MEDIA | 5 |
-| `csaudiointcsof` | 02/18/2026,1.0.5.1 | CoolStar | MEDIA | 11 |
+| `csaudiointcsof` | 02/18/2026,1.0.5.1 | CoolStar | MEDIA | 10 |
 | `csaudiosof4skl` | 04/09/2024,1.0.6.0 | CoolStar | MEDIA | 7 |
 | `ssm4567` | 05/03/2024,1.0.2.0 | CoolStar | Media | 3 |
 
@@ -172,6 +172,7 @@ ACPI\RTL5682
 | `max98357a` | 02/26/2024,1.0.3.0 | CoolStar | Media | 3 |
 | `max98390` | 02/13/2026,1.0.2.0 | CoolStar | Media | 15 |
 | `max98390-swap` | 12/21/2026,1.0.1.1 | CoolStar | Media | 15 |
+| `max98390-swap-1.0.2.1` | 12/22/2026,1.0.2.1 | CoolStar | Media | 15 |
 | `opengmaxcodec` | 02/26/2024,1.0.1.0 | CoolStar | Media | 3 |
 | `rt1011` | 02/26/2024,1.0.1.0 | CoolStar | Media | 3 |
 | `rt1015` | 11/15/2025,1.0.2.0 | CoolStar | Media | 3 |
@@ -197,6 +198,14 @@ ACPI\MX98390
 </details>
 
 <details><summary><code>max98390-swap</code></summary>
+
+```
+ACPI\MX98390
+```
+
+</details>
+
+<details><summary><code>max98390-swap-1.0.2.1</code></summary>
 
 ```
 ACPI\MX98390
@@ -564,6 +573,8 @@ ACPI\INT3532
 | package | why |
 |---|---|
 | `nau88l25rvp` | Nuvoton reference codec, binds the same `ACPI\10508825` as `nau8825` — mutually exclusive |
+| `max98390-swap` | Legacy channel-reversal max98390 1.0.1.1 (`UID^1`), selected by the installer reverse option for the legacy set |
+| `max98390-swap-1.0.2.1` | Channel-reversal max98390 1.0.2.1 (`UID^1`), selected by the installer reverse option for the new set |
 
 The folder stays in the tree so the payload is complete; it is simply excluded
 from `payload.list`.
