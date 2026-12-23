@@ -307,11 +307,36 @@ if not exist "%ROOT%\drivers\%PATHREL%\" (
     exit /b 0
 )
 echo [install] %REL%
+if /i "%REL%"=="camera\iaisp64_46xx_ADL" goto :install_iaisp64
 "%DPINST%" /F /A /SW /PATH "%ROOT%\drivers\%PATHREL%"
 set "RC=!errorlevel!"
 if not "!RC!"=="0" (
     echo [warn   ] %REL%  ^(dpinst exit !RC!^)
     set /a FAILED+=1
+)
+exit /b 0
+
+:install_iaisp64
+rem DPInst 2.1 is deprecated (removed from the WDK in Windows 10 1607) and
+rem only stages this package: iaisp64.inf uses the modern version-decorated
+rem models section "NTamd64.10.0...19041" plus a UMDF SecureCompanion
+rem service, so DPInst leaves the IPU device without a bound driver (exit
+rem 0x100). Use Windows' built-in pnputil so present devices are bound.
+for %%I in ("%ROOT%\drivers\%PATHREL%\*.inf") do (
+    pnputil /add-driver "%%~fI" /install
+    set "RC=!errorlevel!"
+    if "!RC!"=="0" (
+        echo [bind   ] %REL%  bound to matching device
+    ) else if "!RC!"=="259" (
+        echo [stage  ] %REL%  staged; no matching device present
+    ) else if "!RC!"=="3010" (
+        echo [bind   ] %REL%  bound to matching device, reboot required
+    ) else if "!RC!"=="1641" (
+        echo [bind   ] %REL%  bound to matching device, reboot initiated
+    ) else (
+        echo [warn   ] %REL%  ^(pnputil exit !RC!^)
+        set /a FAILED+=1
+    )
 )
 exit /b 0
 
